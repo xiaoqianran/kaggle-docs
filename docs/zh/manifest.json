@@ -1,8 +1,8 @@
 {
   "files": {
     "cli/README.md": {
-      "hash": "d3e37a561e5866b24c3131289d6e788810de7fb7",
-      "translatedAt": "2026-10-03T12:06:55.063Z"
+      "hash": "ba73bbdc187c2b9ff4d92a0fdb3f683ad21e981a",
+      "translatedAt": "2026-12-02T03:43:27.913Z"
     },
     "cli/competition_creation.md": {
       "hash": "2a5f8c3a76d0c8a509e2bc55fbc76e07f037da8c",
@@ -13,8 +13,8 @@
       "translatedAt": "2026-08-08T18:57:19.485Z"
     },
     "cli/changelog.md": {
-      "hash": "6a544a50ab26b2569e84b1505963b65886861923",
-      "translatedAt": "2026-11-25T17:40:37.887Z"
+      "hash": "7892370a6552164fd4f10184b8d63b187683eafc",
+      "translatedAt": "2026-12-02T03:43:40.998Z"
     },
     "cli/configuration.md": {
       "hash": "ef6045937447d00d4e41c73a894ef5dc75c10020",
@@ -145,8 +145,8 @@
       "translatedAt": "2026-08-13T08:09:47.799Z"
     },
     "platform/tpu.md": {
-      "hash": "a30844e1117523275590a1ed8bd94c974865d000",
-      "translatedAt": "2026-08-13T08:09:51.099Z"
+      "hash": "4ab3dbd77012091b9ffcaa8cd9c87243aa6e3bbd",
+      "translatedAt": "2026-12-02T03:43:34.348Z"
     },
     "skills/references/configuration.md": {
       "hash": "20c431770e68c64f61f9f14aad59bd29b42a4632",
@@ -197,10 +197,10 @@
       "translatedAt": "2026-08-08T18:58:00.584Z"
     }
   },
-  "updatedAt": "2026-11-30T19:47:01.415Z",
+  "updatedAt": "2026-12-02T03:43:40.998Z",
   "stats": {
-    "translated": 0,
-    "skipped": 49,
+    "translated": 3,
+    "skipped": 46,
     "failed": 0,
     "total": 49
   }

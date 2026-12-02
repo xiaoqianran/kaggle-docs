@@ -12,8 +12,6 @@
 
 以下文档是为 Kaggle 不再支持的早期 TPU 版本编写的。有关新版本的帮助，请参阅 [official TPU documentation.](https://docs.cloud.google.com/tpu/docs)
 
-[]()
-
 ### Keras 中的 TPU
 
 将笔记本中的“加速器”开关切换到“TPU v3-8”后，即可在 Tensorflow Keras 中启用 TPU 训练：
@@ -41,8 +39,6 @@ TPU 是网络连接的加速器，您必须首先在网络上找到它们。这�
 
 然后实例化一个`TPUStrategy`。该对象包含必要的分布式训练代码，可在具有 8 个计算核心的 TPU 上运行（请参阅[hardware section below](#tpuhardware)）。最后，您通过在策略范围内实例化模型来使用 `TPUStrategy`。这将在 TPU 上创建模型。模型大小仅受 TPU RAM 的限制，而不受运行 Python 代码的虚拟机上可用内存量的限制。模型创建和模型训练使用常用的 Keras API。
 
-[]()
-
 ### 批量大小、学习率、每次执行的步数
 
 要在 TPU 上运行得更快，请增加批量大小。经验法则是每个核心使用 128 个元素的批次（例如：对于具有 8 个核心的 TPU，批次大小为 128\*8=1024）。在这个大小下，TPU 的 128x128 硬件矩阵乘法器（参见[hardware section below](#tpuhardware)）最有可能保持忙碌状态。不过，您会开始看到每个核心 8 个批量大小的有趣加速。在上面的示例中，批量大小通过以下代码行随核心数量缩放：
@@ -63,9 +59,7 @@ BATCH_SIZE = 16 * tpu_strategy.num_replicas_in_sync
     
 ```
 
-[]()
-
-### tf.data.Dataset 和 TFRecords由于 TPU 速度非常快，许多移植到 TPU 的模型最终都会出现数据瓶颈。在每个训练周期的大部分时间里，TPU 都处于空闲状态，等待数据。 TPU 专门从 GCS（谷歌云存储）读取训练数据。如果 GCS 连续并行地从多个文件流式传输，它可以维持相当大的吞吐量。遵循一些最佳实践将优化吞吐量：
+### tf.data.Dataset 和 TFRecords由于 TPU 速度非常快，许多移植到 TPU 的模型最终都会出现数据瓶颈。在每个训练周期的大部分时间里，TPU 都处于闲置状态，等待数据。 TPU 专门从 GCS（谷歌云存储）读取训练数据。如果 GCS 连续并行地从多个文件流式传输，它可以维持相当大的吞吐量。遵循一些最佳实践将优化吞吐量：
 
 > 对于 TPU 训练，将 GCS 中的数据组织为合理数量（10 到 100）的相当大的文件（10 到 100 MB）。
 
@@ -96,16 +90,14 @@ dataset = dataset.map(...) # TFRecord decoding here...
     
 ```
 
-这里有两个设置：- `num_parallel_reads=AUTO` 指示 API 从多个文件中读取（如果可用）。它会自动计算出有多少。
-- `experimental_deterministic = False` 禁用数据顺序执行。无论如何，我们都会对数据进行改组，因此顺序并不重要。通过此设置，API 可以在任何 TFRecord 流入后立即使用它。
+这里有两个设置：- `num_parallel_reads=AUTO` instructs the API to read from multiple files if available.它会自动计算出有多少。
+- `experimental_deterministic = False` 禁用数据顺序执行。 We will be shuffling the data anyway so order is not important. With this setting the API can use any TFRecord as soon as it is streamed in.
 
-这些代码片段中省略了一些细节，因此请检查示例以获取完整的数据管道代码。在 Keras 和 TensorFlow 2.1 中，还可以将训练数据作为内存中的 numpy 数组发送到 TPU。这可行，但不是最有效的方法，尽管对于适合内存的数据集来说，它可以是好的。
-
-[]()
+Some details have been omitted from these code snippets so check the sample for the full data pipeline code. In Keras and TensorFlow 2.1, it is also possible to send training data to TPUs as numpy arrays in memory. This works but is not the most efficient way, although for datasets that fit in memory, it can be OK.
 
 ### 带有 TPU 的私有数据集
 
-TPU 可与公共 Kaggle 数据集和私有 Kaggle 数据集配合使用。唯一的区别是，如果你想使用私有的 Kaggle 数据集，那么你需要： (1) 在笔记本编辑器的“附加组件”菜单中启用“Google Cloud SDK”； (2) 初始化TPU，然后运行“Google Cloud SDK凭据”代码片段；最后 (3) 记下返回的 Google Cloud Storage 路径。
+TPUs work with both public Kaggle Datasets as well as private Kaggle Datasets.唯一的区别是，如果你想使用私有的 Kaggle 数据集，那么你需要： (1) 在笔记本编辑器的“附加组件”菜单中启用“Google Cloud SDK”； (2) Initialize the TPU and then run the “Google Cloud SDK credentials” code snippet; finally (3) take note of the Google Cloud Storage path that is returned.
 
 ```
     # Step 1: Get the credential from the Cloud SDK
@@ -122,21 +114,19 @@ TPU 可与公共 Kaggle 数据集和私有 Kaggle 数据集配合使用。唯一
     
 ```
 
-如果您正在使用公共 Kaggle 数据集，则只需第 3 步。
+If you are working with a public Kaggle Dataset then only Step #3 is necessary.
 
-[]()
-
-### TPU 硬件TPU v3-8 板大约 20 英寸（50 厘米），是一个相当大的硬件。它配备 4 个双核 TPU 芯片，总共 8 个 TPU 核心。
+### TPU 硬件At approximately 20 inches (50 cm), a TPU v3-8 board is a fairly sizeable piece of hardware. It sports 4 dual-core TPU chips for a total of 8 TPU cores.
 
 ![TPU v3-8 hardware, 4 chips, 8 cores](https://storage.googleapis.com/kaggle-media/tpu/tpu_cores_and_chips.png)
 
 每个 TPU 核心都有一个传统的矢量处理部分 (VPU) 以及能够处理 128x128 矩阵的专用矩阵乘法硬件。这是专门加速机器学习工作负载的部分。
 
-TPU 配备 128GB 高速内存，允许更大的批次、更大的模型以及更大的训练输入。在上面的示例中，您可以尝试使用数据集中也提供的 512x512 像素输入图像，并查看 TPU v3-8 轻松处理它们。
+TPUs are equipped with 128GB of high-speed memory allowing larger batches, larger models and also larger training inputs. In the sample above, you can try using 512x512 px input images, also provided in the dataset, and see the TPU v3-8 handle them easily.
 
 ### 在 TPU 上保存/加载模型
 
-当从本地磁盘加载和保存模型 TPU 模型时，必须使用experimental\_io\_device 选项。技术说明位于本节末尾。如果写入 GCS，则可以省略，因为 TPU 可以直接访问 GCS。此选项对 GPU 不起作用。
+当从本地磁盘加载和保存模型TPU模型时，必须使用experimental\_io\_device选项。技术解释位于本节末尾。 It can be omitted if writing to GCS because TPUs have direct access to GCS.此选项对 GPU 不起作用。
 
 ##### 在本地保存 TPU 模型
 
@@ -153,7 +143,7 @@ with strategy.scope():
     model = tf.keras.models.load_model('./model', options=load_locally) # loading in Tensorflow's "SavedModel" format
 ```
 
-##### 从 TPU 模型本地写入检查点
+##### Writing checkpoints locally from a TPU model
 
 ```
 save_locally = tf.saved_model.SaveOptions(experimental_io_device='/job:localhost')
@@ -161,7 +151,7 @@ checkpoints_cb = tf.keras.callbacks.ModelCheckpoint('./checkpoints', options=sav
 model.fit(…, callbacks=[checkpoints_cb])
 ```
 
-##### 将模型从 Tensorflow Hub 直接加载到 TPU
+##### Loading a model from Tensorflow Hub to TPU directly
 
 ```
 import tensorflow_hub as hub
@@ -222,7 +212,7 @@ with tpu_strategy.scope():
 
 ### 更多信息和教程
 
-此处提供包含更多信息、最佳实践和示例的 TPU 实践教程：  
+此处提供了包含更多信息、最佳实践和示例的 TPU 实践教程：  
 [Keras and modern convnets, on TPUs.](https://codelabs.developers.google.com/codelabs/keras-flowers-tpu/)   
   
 您还可以在[our YouTube channel](https://www.youtube.com/kaggle)查看我们的TPU视频教程[Learn With Me: Getting Started With TPUs](https://youtu.be/1pdwRQ1DQfY)！
@@ -233,8 +223,6 @@ with tpu_strategy.scope():
 
 - [Getting Started with Petals to the Metal](https://www.kaggle.com/ryanholbrook/create-your-first-submission)
 - [Starter Project: Create Your First Submission](https://www.kaggle.com/kernels/fork/10204702)
-
-[]()
 
 ### PyTorch 中的 TPU
 

@@ -10,8 +10,6 @@ If you'd like to jump straight into a sample, here it is: [Five flowers with Ker
 
 The following documentation was written for earlier TPU versions that Kaggle no longer supports. For help with newer versions, see [official TPU documentation.](https://docs.cloud.google.com/tpu/docs)
 
-[]()
-
 ### TPUs in Keras
 
 Once you have flipped the "Accelerator" switch in your notebook to "TPU v3-8", this is how to enable TPU training in Tensorflow Keras:
@@ -41,8 +39,6 @@ You then instantiate a `TPUStrategy`. This object contains the necessary distrib
 
 Finally, you use the `TPUStrategy` by instantiating your model in the scope of the strategy. This creates the model on the TPU. Model size is constrained by the TPU RAM only, not by the amount of memory available on the VM running your Python code. Model creation and model training use the usual Keras APIs.
 
-[]()
-
 ### Batch size, learning rate, steps\_per\_execution
 
 To go fast on a TPU, increase the batch size. The rule of thumb is to use batches of 128 elements per core (ex: batch size of 128\*8=1024 for a TPU with 8 cores). At this size, the 128x128 hardware matrix multipliers of the TPU (see [hardware section below](#tpuhardware)) are most likely to be kept busy. You start seeing interesting speedups from a batch size of 8 per core though. In the sample above, the batch size is scaled with the core count through this line of code:
@@ -64,8 +60,6 @@ Starting with Tensorflow 2.4, model.compile() accepts a new `steps_per_execution
                   steps_per_execution=32)
     
 ```
-
-[]()
 
 ### tf.data.Dataset and TFRecords
 
@@ -107,8 +101,6 @@ There are two settings here:
 
 Some details have been omitted from these code snippets so check the sample for the full data pipeline code. In Keras and TensorFlow 2.1, it is also possible to send training data to TPUs as numpy arrays in memory. This works but is not the most efficient way, although for datasets that fit in memory, it can be OK.
 
-[]()
-
 ### Private Datasets with TPUs
 
 TPUs work with both public Kaggle Datasets as well as private Kaggle Datasets. The only difference is that if you want to use a private Kaggle Dataset then you need to: (1) enable “Google Cloud SDK” in the “Add-ons” menu of the notebook editor; (2) Initialize the TPU and then run the “Google Cloud SDK credentials” code snippet; finally (3) take note of the Google Cloud Storage path that is returned.
@@ -129,8 +121,6 @@ TPUs work with both public Kaggle Datasets as well as private Kaggle Datasets. T
 ```
 
 If you are working with a public Kaggle Dataset then only Step #3 is necessary.
-
-[]()
 
 ### TPU hardware
 
@@ -247,8 +237,6 @@ For an easy way to begin, check out this tutorial notebook and starter project, 
 
 - [Getting Started with Petals to the Metal](https://www.kaggle.com/ryanholbrook/create-your-first-submission)
 - [Starter Project: Create Your First Submission](https://www.kaggle.com/kernels/fork/10204702)
-
-[]()
 
 ### TPUs in PyTorch
 

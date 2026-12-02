@@ -65,6 +65,8 @@ export KAGGLE_API_TOKEN=xxxxxxxxxxxxxx # Copied from the settings UI
 
 将从 [Kaggle account API tokens settings page](https://www.kaggle.com/settings/api) 获取的 Kaggle API 令牌存储在`~/.kaggle/access_token` 的文件中。
 
+使用选项 2 或 3，CLI 会缓存属于 Kaggle 配置目录中的 `access_token_cache.json` 中令牌的用户名（`~/.kaggle`，或 `$KAGGLE_CONFIG_DIR`，如果设置），因此不必在每个命令中查找它。该文件保存令牌的哈希值，而不是令牌本身，并且可以安全删除。
+
 ### 选项 4：旧版 API 凭证文件
 
 在 [Kaggle account API tokens settings page](https://www.kaggle.com/settings/api) 的“旧版 API 凭证”下，单击“创建旧版 API 密钥”按钮以生成 `kaggle.json` 文件并将其存储在 `~/.kaggle/kaggle.json`。
