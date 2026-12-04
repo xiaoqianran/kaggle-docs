@@ -13,8 +13,8 @@
       "translatedAt": "2026-08-08T18:57:19.485Z"
     },
     "cli/changelog.md": {
-      "hash": "7892370a6552164fd4f10184b8d63b187683eafc",
-      "translatedAt": "2026-12-02T03:43:40.998Z"
+      "hash": "9aa59af5b3e0be389e08268578112c78e9cef1f8",
+      "translatedAt": "2026-12-04T15:28:21.906Z"
     },
     "cli/configuration.md": {
       "hash": "ef6045937447d00d4e41c73a894ef5dc75c10020",
@@ -197,10 +197,10 @@
       "translatedAt": "2026-08-08T18:58:00.584Z"
     }
   },
-  "updatedAt": "2026-12-03T08:23:20.236Z",
+  "updatedAt": "2026-12-04T15:28:21.907Z",
   "stats": {
-    "translated": 0,
-    "skipped": 49,
+    "translated": 1,
+    "skipped": 48,
     "failed": 0,
     "total": 49
   }

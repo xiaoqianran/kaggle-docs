@@ -5,37 +5,39 @@
 
 ### 下一步
 
+* 当文件夹已包含输出文件的较新副本时，在 `kaggle kernels output <owner>/<kernel>/<version>` 中下载请求的版本。它打印“跳过，发现最近修改的本地副本”并将文件保留在磁盘上，这可能是另一个版本的输出
 * 将`KGAT_`访问令牌的用户名（来自`~/.kaggle/access_token`或`KAGGLE_API_TOKEN`）缓存在Kaggle配置目录的`access_token_cache.json`中，因此命令不再在每次运行时调用`OAuthService/IntrospectToken`。缓存由令牌的 SHA-256 哈希值作为密钥，因此它永远不会保存令牌本身，并且会再次查找替换的令牌。 24 小时后、令牌过期或服务器通过 401 拒绝令牌时，条目将被删除
-* 在每个平台上以 UTF-8 形式读取元数据文件（`dataset-metadata.json`、`kernel-metadata.json`、`model-metadata.json`...）和 `kaggle benchmarks tasks push` 任务文件，无论是否带有 BOM。在 Windows 上，它们是在 ANSI 代码页中读取的，因此非 ASCII 文本会出现乱码，或者命令失败并显示 `UnicodeDecodeError`。另一种编码的文件现在会引发“<file>不是 UTF-8 编码，请将其重新保存为 UTF-8”
-* 将数据集封面图像和缩略图裁剪适合`kaggle datasets metadata --update`中的图像。它们始终是左上角的 560x280 像素和 x=140 处的 280x280 正方形，因此较大的图像仅显示其左上角。现在，每个裁剪都是其比例的最大居中矩形，对于 560x280 图像而言，该比例保持不变* 修复与 `python-dateutil` 4.0.0 或更高版本一起安装时，每个 `kaggle` 命令因 `ModuleNotFoundError: No module named 'six'` 失败的问题。 `kaggle.models.upload_file`在没有声明的情况下导入了`six`，仅通过`python-dateutil`获得，在4.0.0中删除了`six`
-* 显示游戏竞技场排行榜`kaggle benchmarks leaderboard`中的每一列（`kaggle/game-arena`，`kaggle/chess-text`，`kaggle/poker-heads-up`，...）。他们的专栏共享一个空的任务块，因此除了最后一个之外的所有专栏都塌陷为一个，并且标题分数从`--show`和`--download`中删除
-* 在确认或 API 访问之前验证`kaggle kernels delete`中的裸块，并在未配置用户名时要求显式所有者
+* 在每个平台上以 UTF-8 格式读取元数据文件（`dataset-metadata.json`、`kernel-metadata.json`、`model-metadata.json`...）和 `kaggle benchmarks tasks push` 任务文件，无论是否带有 BOM。在 Windows 上，它们是在 ANSI 代码页中读取的，因此非 ASCII 文本会出现乱码，或者命令失败并显示 `UnicodeDecodeError`。另一种编码的文件现在会引发“<file> 不是 UTF-8 编码，请将其重新保存为 UTF-8”* 将数据集封面图像和缩略图裁剪适合`kaggle datasets metadata --update`中的图像。它们始终是左上角的 560x280 像素和 x=140 处的 280x280 正方形，因此较大的图像仅显示其左上角。现在，每个裁剪都是其比例的最大居中矩形，对于 560x280 图像而言，该比例保持不变
+* 修复与 `python-dateutil` 4.0.0 或更高版本一起安装时，每个 `kaggle` 命令因 `ModuleNotFoundError: No module named 'six'` 失败的问题。 `kaggle.models.upload_file`在没有声明的情况下导入了`six`，仅通过`python-dateutil`获得，在4.0.0中删除了`six`
+* 显示游戏竞技场排行榜`kaggle benchmarks leaderboard`中的每一列（`kaggle/game-arena`，`kaggle/chess-text`，`kaggle/poker-heads-up`，...）。他们的专栏共享一个空的任务块，因此除了最后一个之外的所有专栏都塌陷为一个，并且标题分数从 `--show` 和 `--download` 中删除
+* 在确认或 API 访问之前，在`kaggle kernels delete`中验证裸块，并在未配置用户名时要求明确的所有者
 * 当推送从 CPU/GPU 会话中拉出的 TPU 笔记本时，清除陈旧的 CPU/GPU 图像引脚
-* 将`--public`添加到`kaggle competitions leaderboard`，这将返回`--show`的公共排行榜。一旦比赛结束，`--show`返回最终排行榜，`--download`返回公共排行榜，两者都没有说明是哪一个
-* 修复当路径使用正斜杠时，`kaggle datasets create/version`（和其他上传）在 Windows 上使用 `[Errno 2] No such file or directory` 失败的问题，例如来自 Git Bash 的 `C:/data`：可恢复上传状态文件名保留 `/` 分隔符并指向不存在的子目录
+* 将`--public`添加到`kaggle competitions leaderboard`，这将返回`--show`的公共排行榜。一旦比赛结束，`--show`返回最终排行榜，`--download`返回公共排行榜，两者都没有说明是哪一个* 修复当路径使用正斜杠时，`kaggle datasets create/version`（和其他上传）在 Windows 上使用 `[Errno 2] No such file or directory` 失败的问题，例如来自 Git Bash 的 `C:/data`：可恢复上传状态文件名保留 `/` 分隔符并指向不存在的子目录
 
-### 2.2.5* 需要 `certifi >= 2026.10.19`，这会删除受损的 emSign/eMudhra 根 CA ([GHSA-6q48-6c7w-9gw2](https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2))。 `kaggle` 仅通过 `requests` 提取证书，没有设置最低限度，因此现有安装可以保留接受伪造的 kaggle.com 证书的证书，并将用户的 API 令牌泄露给中间人
+### 2.2.5
+
+* 需要 `certifi >= 2026.10.19`，这会删除受损的 emSign/eMudhra 根 CA ([GHSA-6q48-6c7w-9gw2](https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2))。 `kaggle` 仅通过 `requests` 提取证书，没有设置最低限度，因此现有安装可以保留接受伪造的 kaggle.com 证书的证书，并将用户的 API 令牌泄露给中间人
 * 当版本包含在 `<owner>/<kernel>/<version>` 中时，拒绝 `kaggle kernels delete` 中的内核版本号，而不是失败并显示 `ValueError`
 * 从 `kaggle competitions submit` 报告 404，并在 stderr 上提供特定于竞赛的提示，为代码提交命名笔记本和版本。该检查从未匹配 404，因此用户得到了通用的 `<owner>/<slug>` 提示
 * 提交文件上传失败时，从`kaggle competitions submit`非零退出。它打印“无法提交比赛”并退出 0，因此脚本将失败的提交视为成功
-* 在`kaggle quota`显示的`refreshAt`时间戳中包含UTC偏移量(`+00:00`)
-* 建议使用`pipx`或`uv`安装，并在安装文档中添加针对`externally-managed-environment`错误的故障排除指南* 通过与数据集和竞赛相同的下载路径将 `kaggle kernels output` 文件流式传输到磁盘，具有读取超时、大小检查以及在连接断开后恢复的功能。每个文件过去都会被整个读入内存，因此 512 MiB 的输出需要大约 1.2 GB 的 RAM，并且断开的连接会使命令失败并留下一个空文件
-* 尊重`kaggle kernels pull`、`output`、`status`、`files`和`logs`的`<owner>/<kernel>/<version>`版本，之前为`pull`返回403，并为其他版本执行最新版本
+* 在`kaggle quota`显示的`refreshAt`时间戳中包含UTC偏移量(`+00:00`)* 建议使用`pipx`或`uv`安装，并在安装文档中添加针对`externally-managed-environment`错误的故障排除指南
+* 通过与数据集和竞赛相同的下载路径将 `kaggle kernels output` 文件流式传输到磁盘，具有读取超时、大小检查以及在连接断开后恢复的功能。每个文件过去都会被整个读入内存，因此 512 MiB 的输出需要大约 1.2 GB 的 RAM，并且断开的连接会使命令失败并留下一个空文件
+* 尊重`<owner>/<kernel>/<version>`中的`kaggle kernels pull`、`output`、`status`、`files`和`logs`的版本，之前为`pull`返回403并为其他版本执行最新版本
 * 在`--accelerator`帮助和内核文档中澄清`NvidiaTeslaT4`映射到GPU T4 x2和`TpuV5E8`映射到TPU v5e-8
 * 拒绝`kaggle datasets delete`中的数据集版本号，以防止在定位单个版本时无意中删除整个数据集
 * 拒绝 `kaggle kernels delete` 中的内核版本号，包括仅包含空格的版本号，以防止在针对单个版本时无意中删除整个内核，并停止在 `kernels delete` 和 `kernels topics list` 帮助中公布版本
-* 显示为什么`kaggle competitions submission <ref>`提交失败，它已经在API响应中返回但没有显示* 尊重`kaggle kernels pull`中的`-k/--kernel`，当省略位置内核参数时，它被忽略，导致CLI回退到本地`kernel-metadata.json`并拉取不同的内核
+* 显示`kaggle competitions submission <ref>`提交失败的原因，该提交已在API响应中返回但未显示* 尊重`kaggle kernels pull`中的`-k/--kernel`，当省略位置内核参数时，它被忽略，导致CLI回退到本地`kernel-metadata.json`并拉取不同的内核
 * 拒绝写入服务器提供的名称在请求的 `--path` 目录之外解析的 `kaggle kernels output` 文件
 * 在`kaggle kernels push`中添加`--no-run`以保存新版本而不执行笔记本，相当于Web UI中的快速保存
 * 使用`kaggle datasets download -f`下载单个文件时，尊重`--unzip`，它从服务器包装大文件的zip存档中提取文件，并将`--unzip`添加到`kaggle competitions download`
 * 修复代码竞赛提交中缺少 `--kernel`、`--version` 或 `--file` 时，`kaggle competitions submit` 中的误导性验证错误消息
 * 使用`kaggle datasets download -f`或`kaggle competitions download -f`下载单个文件时保留请求的文件夹，而不是将其写入下载根目录
-* 当请求的 slug 已在使用时，在 `kaggle datasets create` 错误消息中报告 `slug` 而不是 `title`
-* 防止恢复 `Range` 下载期间出现 HTTP 错误，覆盖现有的部分下载文件
+* 当请求的 slug 已在使用中时，在 `kaggle datasets create` 错误消息中报告 `slug` 而不是 `title`
+* 防止恢复 `Range` 下载时出现 HTTP 错误，覆盖现有的部分下载文件
 * 下载 `kaggle kernels output` 文件时检查 HTTP 状态，以便错误响应不会保存为输出文件
 * 添加 `kaggle competitions host-add <comp> -u <user>` 以向 Kaggle 用户授予比赛主持人访问权限* 建议针对 403/404/429/5xx API 错误采取下一步措施，将意外错误报告为错误而不是回溯（使用新的 `--debug` 标志），并在 `kaggle --help` 中列出常见示例
 * 防止`kaggle models instances versions download --untar`中的焦油提取防止路径遍历
-* 将可续传上传状态存储在每个用户的私有目录（`0700`）中，并在使用前验证目录所有权和权限
+* 将可断点上传状态存储在每个用户的私有目录（`0700`）中，并在使用前验证目录所有权和权限
 * 添加`kaggle benchmarks quota`以显示模型代理（AI推理）支出配额，并将`kagglesdk`提升至`>= 0.1.38`
 * 当存档已经本地缓存时，在`kaggle models instances versions download`中尊重`--untar`
 * 在`kaggle kernels output`中使用UTF-8写入内核日志文件以避免Windows上的`UnicodeEncodeError`
@@ -241,7 +243,7 @@
 * 批量重新格式化文档字符串 (#732)
 * 在发送请求之前合并 envars (#729)
 * 如果没有指定环境，则使用 PROD。 (#726)
-* 添加无响应操作来自动关闭问题 (#723)
+* 添加无响应操作以自动关闭问题 (#723)
 
 ### 1.7.4.2
 
@@ -263,7 +265,7 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 版本控制中出现错误。我们从 1.6.17 转到 1.7.3。
 
 * 添加了提交代码竞赛的功能。一些必需的参数已变为可选的。
-* 为`kaggle kernels push`添加了`--timeout`选项，以将运行时间限制为指定秒数。
+* 在`kaggle kernels push`中添加了`--timeout`选项，以将运行时间限制为指定的秒数。
 * 删除了招摇。使用`kaggle/api/kaggle_api.py`的项目可能会受到影响。该文件已被弃用，并将被
   已删除。它的大部分功能仍然有效，但那些涉及上传文件的功能不再工作。
   命令行工具使用更高级别的抽象来进行上传，客户端代码需要
@@ -271,7 +273,7 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 
 ### 1.7.3b2
 
-* 添加了提交代码竞赛的功能。一些必需的参数已变为可选的。* 在`kaggle kernels push`中添加了`--timeout`选项，以将运行时间限制为指定的秒数。
+* 添加了提交代码竞赛的功能。一些必需的参数已变为可选的。* 在`kaggle kernels push`中添加了`--timeout`选项，以将运行时间限制为指定秒数。
 
 ### 1.7.3b1
 
@@ -304,7 +306,7 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 
 * 没有变化；版本 1.6.13 不可用。
 
-### 13.6.1* 将 --page-size 和 --page-token CLI 选项添加到显示文件列表的所有命令。
+### 13.6.1* 将 --page-size 和 --page-token CLI 选项添加到显示文件列表的所有命令中。
 
 ### 12.6.1
 
@@ -455,7 +457,7 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 
 #### 1.5.5
 发布日期：2019 年 8 月 30 日
-* 将投票计数和可用性评级添加到数据集列表中* 将最小和最大数据集大小过滤器添加到数据集列表中
+* 在数据集列表中添加投票计数和可用性评级* 将最小和最大数据集大小过滤器添加到数据集列表中
 * 向数据集元数据API添加附加信息
 * 允许更新数据集元数据
 
@@ -480,7 +482,7 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 #### 1.5.1
 发布日期：2018 年 12 月 5 日
 * 允许自定义 ca_cert 文件
-* 支持上传带子文件夹的数据集
+* 支持上传带有子文件夹的数据集
 * 修复kaggle.json权限警告
 
 #### 1.5.0
@@ -632,4 +634,4 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 #### 1.2.1
 发布日期：2018 年 4 月 17 日
 
-* [Issue #5](https://github.com/Kaggle/kaggle-api/issues/5) - 重新格式化代码以保持一致性并与 [Google's python coding style](https://google.github.io/styleguide/pyguide.html) 保持一致。  大多数更改都是装饰性的，但除类名之外的大多数情况下`camelCasing`已更改为`snake_case`。  对于任何直接使用 python 代码而不是简单地使用命令行的人来说，这是一个重大变化。
+* [Issue #5](https://github.com/Kaggle/kaggle-api/issues/5) - 重新格式化代码以保持一致性并与 [Google's python coding style](https://google.github.io/styleguide/pyguide.html) 保持一致。  大多数更改都是装饰性的，但除类名之外的大多数 `camelCasing` 情况已更改为 `snake_case`。  对于任何直接使用 python 代码而不是简单地使用命令行的人来说，这是一个重大变化。
