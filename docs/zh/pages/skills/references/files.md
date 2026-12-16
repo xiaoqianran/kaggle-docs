@@ -16,7 +16,7 @@
 
 ```text
 kaggle files
-└── upload | u
+└── upload
 ```
 
 ## `kaggle files upload`
@@ -46,7 +46,6 @@ kaggle files upload [options] <LOCAL_PATH> [LOCAL_PATH ...]
 kaggle files upload report.csv
 kaggle files upload -i experiments/run-1 output.csv metrics.json
 kaggle files upload --no-resume --no-compress local-directory
-kaggle files u -i scratch data.zip
 ```
 
 **用途：** 将任意本地文件上传到收件箱位置。
@@ -57,7 +56,7 @@ kaggle files u -i scratch data.zip
   本地路径。
 - 每个提供的本地路径都是独立上传的。
 - 目录路径默认压缩为 zip 存档。
-- 对于`--no-compress`，目录路径使用tar模式上传。
+- 对于`--no-compress`，目录路径使用tar 模式上传。
 - 上传使用可恢复上传机制，除非设置了`--no-resume`。
 - 上传每个 blob 后，CLI 创建一个收件箱文件并打印
   `Inbox file created: <name>`。## 错误场景及注释

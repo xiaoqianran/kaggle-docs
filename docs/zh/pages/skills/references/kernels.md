@@ -4,13 +4,13 @@
 
 使用 `kaggle kernels` 或别名 `kaggle k` 列出内核，检查输出文件，
 初始化元数据，推送笔记本/脚本代码，拉取代码，下载输出，
-检查运行状态、流日志和删除内核。
+检查运行状态、流日志、阅读讨论和删除内核。
 
 ## 先决条件
 
 - 安装了 `kaggle` 软件包的 Python 3.11+。
 - 用于推/拉/输出/状态/日志/删除的 Kaggle 凭据。
-- 对于推流，准备一个包含`kernel-metadata.json`的文件夹。使用
+- 对于推流，准备`kernel-metadata.json`及其命名的代码文件。使用
   `kaggle kernels init -p <FOLDER>` 生成启动文件。
 
 ## 命令层次结构
@@ -25,10 +25,15 @@ kaggle kernels (alias: kaggle k)
 ├── output
 ├── status
 ├── logs
-└── delete
+├── delete
+└── topics {list, show}
 ```
 
-注：`get`是`pull`的别名； `update` 是 `push` 的别名。
+使用 `get` 作为 `pull` 的别名，使用 `update` 作为 `push` 的别名。
+
+对于 `files`、`pull`、`output`、`status` 和 `logs`，请使用 `owner/kernel-slug/3`
+选择版本 3 或`owner/kernel-slug` 作为最新版本。使用
+`delete` 和 `topics list` 的无版本句柄。
 
 ## `kaggle kernels list`
 
@@ -40,10 +45,9 @@ kaggle kernels (alias: kaggle k)
 kaggle kernels list [options]
 ```
 
-**选项：**
-
-- `-m, --mine`：只有你的内核。
+**选项：**- `-m, --mine`：只有你的内核。
 - `-p, --page <PAGE>`：页码。
+- `--page-token <TOKEN>`：从上一页继续。
 - `--page-size <SIZE>`：页面大小，默认20。
 - `-s, --search <TERM>`：搜索文本。
 - `--parent <KERNEL>`：父内核的子内核。
@@ -80,7 +84,9 @@ kaggle kernels files [KERNEL] [options]
 
 - `--page-size <SIZE>`：页面大小。
 - `--page-token <TOKEN>`：页面令牌。
-- `-v, --csv`：打印 CSV。**示例：**
+- `-v, --csv`：打印 CSV。
+
+**示例：**
 
 ```bash
 kaggle kernels files kerneler/sqlite-global-default -v --page-size 1
@@ -90,7 +96,7 @@ kaggle kernels files kerneler/sqlite-global-default -v --page-size 1
 
 ## `kaggle kernels init`
 
-创建一个启动器`kernel-metadata.json`。
+创建一个启动器 `kernel-metadata.json`。
 
 **用途：**
 
@@ -112,7 +118,7 @@ kaggle kernels init -p my-kernel
 
 ## `kaggle kernels push`
 
-将代码推送到内核并运行它，或者在传递 `--no-run` 时保存版本而不运行。
+将代码推送到内核并运行它，或者在通过 `--no-run` 时保存版本而不运行。
 
 **用途：**
 
@@ -120,9 +126,7 @@ kaggle kernels init -p my-kernel
 kaggle kernels push [options]
 ```
 
-**选项：**
-
-- `-p, --path <FOLDER>`：包含文件和`kernel-metadata.json`的文件夹。
+**选项：**- `-p, --path <FOLDER>`：包含文件和`kernel-metadata.json`的文件夹。
 - `-t, --timeout <SECONDS>`：限制运行时间，以 Kaggle 的最大值为界。
 - `--accelerator <ACCELERATOR>`：内核运行的加速器类型（例如`NvidiaTeslaT4`适用于GPU T4 ×2，`TpuV5E8`适用于TPU v5e-8）。
 - `--no-run`：保存新版本而不执行笔记本，相当于Web UI中的快速保存。
@@ -130,7 +134,7 @@ kaggle kernels push [options]
 **示例：**
 
 ```bash
-kaggle kernels push -p my-kernel --timeout 3600 --accelerator gpu
+kaggle kernels push -p my-kernel --timeout 3600 --accelerator NvidiaTeslaT4
 kaggle kernels update -p my-kernel
 kaggle kernels push -p my-kernel --no-run
 ```
@@ -154,9 +158,12 @@ kaggle kernels push -p my-kernel --no-run
 kaggle kernels pull [KERNEL] [options]
 ```
 
-**选项：**- `-p, --path <PATH>`：下载文件夹。
+**选项：**
+
+- `-p, --path <PATH>`：下载文件夹。
 - `-w, --wp`：下载到当前工作路径。
 - `-m, --metadata`：拉取时生成元数据。
+
 **示例：**
 
 ```bash
@@ -165,10 +172,7 @@ kaggle kernels get owner/kernel-slug -w -m
 kaggle k pull owner/kernel-slug/3 -w -m
 ```
 
-**目的：** 从 Kaggle 检索笔记本/脚本源。
-
-**注意：** 内核参考可能包括可选版本：
-`<owner>/<kernel-name>/<version>`。
+**用途：** 从 Kaggle 检索笔记本/脚本源。
 
 ## `kaggle kernels output`
 
@@ -180,9 +184,7 @@ kaggle k pull owner/kernel-slug/3 -w -m
 kaggle kernels output [KERNEL] [options]
 ```
 
-**选项：**
-
-- `-p, --path <PATH>`：下载文件夹。
+**选项：**- `-p, --path <PATH>`：下载文件夹。
 - `-w, --wp`：下载到当前工作路径。
 - `-o, --force`：强制下载。
 - `-q, --quiet`：抑制进度输出。
@@ -206,7 +208,7 @@ kaggle k output owner/kernel-slug --file-pattern ".*\\.png$"
 
 ## `kaggle kernels status`
 
-显示最新内核运行的状态。
+显示请求的内核运行的状态。
 
 **用途：**
 
@@ -222,15 +224,17 @@ kaggle kernels status [KERNEL]
 **示例：**
 
 ```bash
-kaggle kernels status owner/kernel-slug
+kaggle kernels status owner/kernel-slug/3
 ```
 
-**用途：**检查最新的运行是否已排队、正在运行、已完成或
+**用途：**检查所选运行是否已排队、正在运行、已完成或
 出错了。
 
 ## `kaggle kernels logs`
 
-打印最新内核运行的执行日志。**用途：**
+打印内核运行保存的日志或流式传输实时日志。
+
+**用途：**
 
 ```bash
 kaggle kernels logs [KERNEL] [options]
@@ -238,21 +242,20 @@ kaggle kernels logs [KERNEL] [options]
 
 **选项：**
 
-- `-f, --follow`：持续轮询并打印新的日志行。
-- `--interval <SECONDS>`：跟随模式的轮询间隔。默认 5。
+- `-f, --follow`：从正在运行的会话流式传输实时日志。
 
 **示例：**
 
 ```bash
 kaggle kernels logs owner/kernel-slug
-kaggle k logs owner/kernel-slug --follow --interval 10
+kaggle k logs owner/kernel-slug --follow
 ```
 
 **用途：** 从 CLI 日志调试内核执行。
 
 ## `kaggle kernels delete`
 
-删除一个内核。
+删除整个内核。版本号被拒绝。
 
 **用途：**
 
@@ -270,10 +273,24 @@ kaggle kernels delete <KERNEL> [options]
 kaggle kernels delete owner/kernel-slug -y
 ```
 
-**目的：** 从 Kaggle 中删除内核。
+**目的：** 从 Kaggle 中删除内核。## `kaggle kernels topics list`
 
-## 错误场景及注释
+查找笔记本或脚本上的讨论。使用 `-s, --search` 过滤或选择
+`--sort-by`（`hot`、`top`、`new`、`recent`、`active`、`relevance`）的排序顺序。
 
-- 内核句柄是`<owner>/<kernel-name>`或`<owner>/<kernel-name>/<version>`。
-- 推送需要元数据文件和该元数据中的有效代码文件路径。
-- `logs --follow`重复轮询；使用`--interval`来避免过多的调用。
+```bash
+kaggle kernels topics list owner/kernel-slug --sort-by recent
+kaggle k topics list owner/kernel-slug --search "baseline" --format json
+```
+
+## `kaggle kernels topics show`
+
+通过数字主题 ID 读取主题及其评论，可以选择使用前缀
+内核句柄。此处的尾随数字标识了讨论。
+
+```bash
+kaggle kernels topics show owner/kernel-slug/12345
+kaggle k topics show 12345 --page-size 50
+```
+
+两个主题命令都接受 `--page-size` 和 `--page-token` 进行分页。

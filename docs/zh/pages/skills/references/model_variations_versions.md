@@ -65,6 +65,7 @@ kaggle models variations versions create <MODEL_VARIATION> [options]
 - `-n, --version-notes <NOTES>`：版本说明。
 - `-q, --quiet`：抑制进度输出。
 - `-r, --dir-mode <skip|zip|tar>`：目录处理。默认`skip`。
+- `--ignore-patterns <PATTERN>`：排除匹配的文件或目录。对多个图案重复此操作。
 
 **示例：**
 
@@ -82,14 +83,14 @@ kaggle models variations versions create owner/model/jax/main -p tmp -n "Updated
 
 ```bash
 kaggle models variations versions download <MODEL_VARIATION_VERSION> [options]
-```
-
-**参数：**
+```**参数：**
 
 - `<MODEL_VARIATION_VERSION>`：
   `<owner>/<model>/<framework>/<variation>/<version-number>`。
 
-**选项：**- `-p, --path <PATH>`：下载文件夹。
+**选项：**
+
+- `-p, --path <PATH>`：下载文件夹。
 - `--untar`：解压下载的存档并删除tar文件。
 - `-f, --force`：强制下载。
 - `-q, --quiet`：抑制进度输出。
@@ -153,4 +154,4 @@ kaggle models variations versions delete owner/model/jax/main/2 -y
 - 版本句柄使用
   `<owner>/<model-name>/<framework>/<variation-slug>/<version-number>`。
 - 目录上传遵循`--dir-mode`； `skip` 忽略目录，`zip`
-  压缩它们，然后`tar`上传未压缩的存档。
+  压缩它们，然后 `tar` 上传未压缩的存档。

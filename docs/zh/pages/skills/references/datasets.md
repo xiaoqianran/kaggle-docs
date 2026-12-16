@@ -53,6 +53,8 @@ kaggle datasets list [options]
 - `-m, --mine`：只有您的数据集。
 - `--user <USER>`：用户或组织拥有的数据集。
 - `-p, --page <PAGE>`：页码。
+- `--page-size <SIZE>`：每页的数据集数量。
+- `--page-token <TOKEN>`：从上一页继续。
 - `--max-size <BYTES>`：最大数据集大小。
 - `--min-size <BYTES>`：最小数据集大小。
 - `-v, --csv`：打印 CSV。
@@ -77,11 +79,11 @@ kaggle d list --user kaggle --sort-by votes -v
 kaggle datasets files [DATASET] [options]
 ```
 
-**参数：**
+**参数：**- `[DATASET]`：`<owner>/<dataset-name>` 格式的数据集句柄。
 
-- `[DATASET]`：`<owner>/<dataset-name>` 格式的数据集句柄。
+**选项：**
 
-**选项：**- `--page-token <TOKEN>`：页面令牌。
+- `--page-token <TOKEN>`：页面令牌。
 - `--page-size <SIZE>`：页面大小，默认20。
 - `-v, --csv`：打印 CSV。
 
@@ -159,11 +161,12 @@ kaggle datasets create [options]
 - `-q, --quiet`：抑制进度输出。
 - `-t, --keep-tabular`：不要将表格文件转换为 CSV。
 - `-r, --dir-mode <skip|zip|tar>`：目录处理。默认`skip`。
+- `--ignore-patterns <PATTERN>`：排除匹配的文件或目录。对多个图案重复此操作。
 
 **示例：**
 
 ```bash
-kaggle datasets create -p my-dataset -u -q -t -r skip
+kaggle datasets create -p my-dataset -t -r skip --ignore-patterns "*.tmp"
 ```
 
 **目的：**上传本地文件和元数据以创建 Kaggle 数据集。
@@ -185,6 +188,7 @@ kaggle datasets version -m <MESSAGE> [options]
 - `-q, --quiet`：抑制进度输出。
 - `-t, --keep-tabular`：不要将表格文件转换为 CSV。
 - `-r, --dir-mode <skip|zip|tar>`：目录处理。默认`skip`。
+- `--ignore-patterns <PATTERN>`：排除匹配的文件或目录。对多个图案重复此操作。
 - `-d, --delete-old-versions`：删除此数据集的旧版本。
 
 **示例：**
@@ -217,16 +221,16 @@ kaggle datasets metadata kaggle/titanic -p metadata
 kaggle datasets metadata kaggle/titanic --update -p metadata
 ```
 
-**目的：** 检索或更新`dataset-metadata.json`。
-
-**注意：** 元数据更新还支持选定的数据集元数据字段和
+**目的：** 检索或更新`dataset-metadata.json`。**注意：** 元数据更新还支持选定的数据集元数据字段和
 数据集涵盖CLI支持的图像文件。
 
 ## `kaggle datasets status`
 
 获取数据集的创建状态。
 
-**用法：**```bash
+**用途：**
+
+```bash
 kaggle datasets status [DATASET] [options]
 ```
 
@@ -246,7 +250,7 @@ kaggle d status owner/dataset --format json
 
 ## `kaggle datasets delete`
 
-删除数据集。
+删除整个数据集。使用没有版本号的`owner/dataset-slug`。
 
 **用途：**
 
@@ -300,14 +304,12 @@ kaggle datasets topics list zillow/zecon --sort-by recent --page-size 50
 
 **目的：** 在打开特定主题之前浏览数据集讨论。
 
-`kaggle datasets topics` 不带 `list` 可用作列出的快捷方式
+`kaggle datasets topics` 不带 `list` 可作为列出的快捷方式
 主题。
 
 ### `kaggle datasets topics show`
 
-以树形形式显示数据集讨论主题和评论。
-
-**用途：**
+以树形形式显示数据集讨论主题和评论。**用途：**
 
 ```bash
 kaggle datasets topics show <TOPIC_REF> [TOPIC_ID] [options]
@@ -319,7 +321,9 @@ kaggle datasets topics show <TOPIC_REF> [TOPIC_ID] [options]
   形式。
 - `[TOPIC_ID]`：二参数形式的可选主题 ID。
 
-**选项：**- `--page-size <SIZE>`：返回的评论数。
+**选项：**
+
+- `--page-size <SIZE>`：要返回的评论数。
 - `--page-token <TOKEN>`：页面令牌。
 - `-v, --csv`：打印 CSV。
 - `-q, --quiet`：抑制额外输出。
@@ -338,4 +342,4 @@ kaggle datasets topics show zillow/zecon 12345
 - 数据集句柄应为`<owner>/<dataset-slug>`。
 - 创建/版本命令需要上传文件夹中的本地元数据。
 - 目录上传遵循`--dir-mode`； `skip` 忽略目录，`zip`
-  压缩它们，然后 `tar` 上传未压缩的存档。
+  压缩它们，然后`tar`上传未压缩的存档。

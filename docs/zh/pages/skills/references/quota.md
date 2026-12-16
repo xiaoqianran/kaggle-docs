@@ -29,12 +29,14 @@ kaggle quota [options]
 **选项：**
 
 - `-v, --csv`：打印 CSV 而不是表格。
+- `--format <FORMAT>`：选择`csv`、`table` 或`json`。
 
 **示例：**
 
 ```bash
 kaggle quota
 kaggle quota -v
+kaggle quota --format json
 ```
 
 **用途：** 检查 GPU/TPU 配额的已用时间、剩余时间、总时间和刷新时间。
@@ -47,7 +49,7 @@ kaggle quota -v
 - `used`：已用时间（以小时为单位）。
 - `remaining`：剩余时间（以小时为单位）。
 - `total`：允许的总时间（以小时为单位）。
-- `refreshAt`：服务器返回的配额刷新时间戳。
+- `refreshAt`：带有 UTC 偏移量（如果可用）的配额刷新时间戳。
 
 CSV 标头：
 
@@ -63,5 +65,5 @@ resource,used,remaining,total,refreshAt
 
 ## 注释
 
-- 此命令报告内核的加速器配额；这不是帐单或
-  存储配额命令。
+- 对于模型代理支出，请使用[⟦T21⟧](benchmarks.md#kaggle-benchmarks-quota)。
+- 对于参赛作品，请使用[⟦T22⟧](competitions.md#kaggle-competitions-submission-limits)。

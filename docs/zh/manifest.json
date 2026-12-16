@@ -133,8 +133,8 @@
       "translatedAt": "2026-08-13T08:09:46.265Z"
     },
     "skills/SKILL.md": {
-      "hash": "b1776a6111514c682576e6530ce0e0a63558cc16",
-      "translatedAt": "2026-08-08T18:57:52.005Z"
+      "hash": "b42d02cb89c0dce2dc7d55c40f78bb5d729cb458",
+      "translatedAt": "2026-12-16T02:41:29.635Z"
     },
     "skills/references/auth.md": {
       "hash": "cd4b2991be68cd4f9279dc41ce075a13ef509967",
@@ -153,40 +153,40 @@
       "translatedAt": "2026-08-08T18:57:54.913Z"
     },
     "skills/references/datasets.md": {
-      "hash": "91e73e4512770aaf6d38ce8fe9b40c8bdb74147a",
-      "translatedAt": "2026-09-09T12:01:20.475Z"
+      "hash": "eac2be468c768c75fbfaaef1807efebecc186ef2",
+      "translatedAt": "2026-12-16T02:41:36.193Z"
     },
     "skills/references/competitions.md": {
-      "hash": "d3b823cfdaca8b59c1dc96710c07a876e427dc3a",
-      "translatedAt": "2026-10-24T11:41:35.457Z"
+      "hash": "046e1fe50f51fe63018bd5aaedd7239d630d4cea",
+      "translatedAt": "2026-12-16T02:41:34.316Z"
     },
     "skills/references/files.md": {
-      "hash": "95f9e1ba9b1e79dd03e031c68c747b2d909e7989",
-      "translatedAt": "2026-08-08T18:57:57.559Z"
+      "hash": "18e1458c6a72dccec8e0e665563902147c263c57",
+      "translatedAt": "2026-12-16T02:41:37.167Z"
     },
     "skills/references/forums.md": {
       "hash": "fb5e500d2895181496e38c33df58815be852a884",
       "translatedAt": "2026-08-08T18:57:57.572Z"
     },
     "skills/references/model_variations.md": {
-      "hash": "a5d2f63576ce402560457677b7b67e717932c7ed",
-      "translatedAt": "2026-08-08T18:57:58.615Z"
+      "hash": "bc93c9090cfaf022807dbb3e14148c3d7a29fec4",
+      "translatedAt": "2026-12-16T02:41:38.154Z"
     },
     "skills/references/kernels.md": {
-      "hash": "2234fd27c7e1b8b9100733d93c3ce0a33166a960",
-      "translatedAt": "2026-09-24T12:22:04.561Z"
+      "hash": "433e33c61e1bc8a6df9876a14999fe3aab55629e",
+      "translatedAt": "2026-12-16T02:41:38.678Z"
     },
     "skills/references/model_variations_versions.md": {
-      "hash": "8a3f8e0c8cc40055cbf7ee4a116614861712ae6f",
-      "translatedAt": "2026-08-08T18:57:59.649Z"
+      "hash": "be79a41670c93457cdeaf108bc3a046384ce7b2c",
+      "translatedAt": "2026-12-16T02:41:39.009Z"
     },
     "skills/references/quota.md": {
-      "hash": "81e3eaa397b5ed0cc424cc1d6feff4d204865ced",
-      "translatedAt": "2026-08-08T18:57:59.834Z"
+      "hash": "4a8244eee80b2f1e85de8dbaff403b1d104bcdd1",
+      "translatedAt": "2026-12-16T02:41:39.020Z"
     },
     "skills/references/benchmarks.md": {
-      "hash": "7d9ed858a013150f3a8b0539f1580d59b979a43f",
-      "translatedAt": "2026-08-08T18:57:59.925Z"
+      "hash": "39bb1c4f35b174edc18f0186cf2f8f222e9c1456",
+      "translatedAt": "2026-12-16T02:41:37.025Z"
     },
     "skills/references/models.md": {
       "hash": "17bbeac653ca1dc34b6c8908000cf031a15795a2",
@@ -197,10 +197,10 @@
       "translatedAt": "2026-08-08T18:58:00.584Z"
     }
   },
-  "updatedAt": "2026-12-15T02:55:53.235Z",
+  "updatedAt": "2026-12-16T02:41:39.021Z",
   "stats": {
-    "translated": 0,
-    "skipped": 49,
+    "translated": 9,
+    "skipped": 40,
     "failed": 0,
     "total": 49
   }

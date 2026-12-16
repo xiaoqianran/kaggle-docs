@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T02:55:53.186Z",
+  "fetchedAt": "2026-12-16T02:41:28.325Z",
   "sources": {
     "llms": "https://www.kaggle.com/llms.txt",
     "platform": "https://www.kaggle.com/docs",
@@ -235,7 +235,7 @@
     },
     {
       "rel": "skills/SKILL.md",
-      "bytes": 4318,
+      "bytes": 4991,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/SKILL.md",
       "track": "Agent Skills"
@@ -249,14 +249,14 @@
     },
     {
       "rel": "skills/references/benchmarks.md",
-      "bytes": 25691,
+      "bytes": 26871,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/benchmarks.md",
       "track": "Agent Skills"
     },
     {
       "rel": "skills/references/competitions.md",
-      "bytes": 12139,
+      "bytes": 15199,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/competitions.md",
       "track": "Agent Skills"
@@ -270,14 +270,14 @@
     },
     {
       "rel": "skills/references/datasets.md",
-      "bytes": 7985,
+      "bytes": 8379,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/datasets.md",
       "track": "Agent Skills"
     },
     {
       "rel": "skills/references/files.md",
-      "bytes": 2041,
+      "bytes": 2002,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/files.md",
       "track": "Agent Skills"
@@ -291,21 +291,21 @@
     },
     {
       "rel": "skills/references/kernels.md",
-      "bytes": 6562,
+      "bytes": 7208,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/kernels.md",
       "track": "Agent Skills"
     },
     {
       "rel": "skills/references/model_variations.md",
-      "bytes": 4283,
+      "bytes": 4385,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/model_variations.md",
       "track": "Agent Skills"
     },
     {
       "rel": "skills/references/model_variations_versions.md",
-      "bytes": 3619,
+      "bytes": 3721,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/model_variations_versions.md",
       "track": "Agent Skills"
@@ -319,7 +319,7 @@
     },
     {
       "rel": "skills/references/quota.md",
-      "bytes": 1225,
+      "bytes": 1436,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/quota.md",
       "track": "Agent Skills"
