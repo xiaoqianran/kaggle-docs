@@ -4,21 +4,23 @@
 
 用于浏览和阅读 Kaggle 讨论论坛的命令。
 
-## `kaggle forums`
+## `kaggle forums list`
 
-列出所有讨论论坛。也可用作 `kaggle forums list`。
+列出所有讨论论坛。不带子命令的`kaggle forums`是打印同一张表的快捷方式；的
+下面的选项在`list`之后。
 
 **别名：** `f`
 
 **用途：**
 
 ```bash
-kaggle forums [options]
+kaggle forums list [options]
 ```
 
 **选项：**
 
 * `-v, --csv`：以 CSV 格式打印结果。
+* `--format <FORMAT>`：以所选格式打印结果（`csv`、`table`、`json`）。
 * `-q, --quiet`：抑制详细输出。
 
 **示例：**
@@ -26,7 +28,7 @@ kaggle forums [options]
 以 CSV 格式列出所有论坛：
 
 ```bash
-kaggle forums -v
+kaggle forums list -v
 ```
 
 **目的：**
@@ -47,11 +49,9 @@ kaggle forums topics list [FORUM] [options]
 
 **参数：**
 
-* `[FORUM]`：论坛别名（例如`1`、`product-feedback`）。选修的。
+* `[FORUM]`：论坛别名（例如，`1`、`product-feedback`）。选修的。
 
-**选项：**
-
-* `--sort-by <SORT_BY>`：排序顺序。有效选项：`hot`、`top`、`new`、`recent`、`active`、`relevance`。
+**选项：*** `--sort-by <SORT_BY>`：排序顺序。有效选项：`hot`、`top`、`new`、`recent`、`active`、`relevance`。
 * `-s, --search <SEARCH_TERM>`：搜索查询以过滤主题。
 * `--category <CATEGORY>`：按类别过滤。有效选项：`all`、`forums`、`competitions`、`datasets`、`competition_write_ups`、`models`、`benchmarks`。
 * `--group <GROUP>`：按组过滤。有效选项：`all`、`owned`、`upvoted`、`bookmarked`、`my_activity`、`drafts`。
@@ -60,7 +60,9 @@ kaggle forums topics list [FORUM] [options]
 * `-v, --csv`：以 CSV 格式打印结果。
 * `-q, --quiet`：抑制详细输出。
 
-**例子：**列出“入门”论坛中的主题，按最新排序，每页显示 5 个：
+**示例：**
+
+列出“入门”论坛中的主题，按最新排序，每页显示 5 个：
 
 ```bash
 kaggle forums topics list getting-started --sort-by recent --page-size 5
@@ -94,9 +96,7 @@ kaggle forums topics show <TOPIC_REF> [options]
 * `-v, --csv`：以 CSV 格式打印结果。
 * `-q, --quiet`：抑制详细输出。
 
-**示例：**
-
-显示“入门”论坛中的主题 12345：
+**例子：**显示“入门”论坛中的主题 12345：
 
 ```bash
 kaggle forums topics show getting-started/12345

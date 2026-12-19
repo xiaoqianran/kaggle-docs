@@ -171,8 +171,8 @@ Here's a typical workflow for iterating on a simulation competition agent:
 Kaggle 竞赛下载 connectx -p connectx-data
 
 # 在迭代之前浏览讨论主题以获取提示
-Kaggle 竞赛主题 connectx -s top
-Kaggle 比赛主题消息 connectx <topic-id>
+Kaggle 竞赛主题列表 connectx -s top
+Kaggle 竞赛主题显示 connectx <topic-id>
 
 # 提交您的代理（单个文件）
 Kaggle 竞赛提交 connectx -f main.py -m "v1"

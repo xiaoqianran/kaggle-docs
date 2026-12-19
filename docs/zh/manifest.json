@@ -13,24 +13,24 @@
       "translatedAt": "2026-08-08T18:57:19.485Z"
     },
     "cli/changelog.md": {
-      "hash": "9aa59af5b3e0be389e08268578112c78e9cef1f8",
-      "translatedAt": "2026-12-04T15:28:21.906Z"
+      "hash": "54906a832a909f193ab8ad5ea617f0035f4c5e95",
+      "translatedAt": "2026-12-19T12:51:19.439Z"
     },
     "cli/configuration.md": {
       "hash": "ef6045937447d00d4e41c73a894ef5dc75c10020",
       "translatedAt": "2026-08-08T18:57:20.502Z"
     },
     "cli/competitions.md": {
-      "hash": "41adffafdfe9261877c59519954ebb6e2113514d",
-      "translatedAt": "2026-10-24T11:41:19.733Z"
+      "hash": "c4a55366d1346f294f1d53b4a98a6505af9d7e6a",
+      "translatedAt": "2026-12-19T12:50:53.521Z"
     },
     "cli/datasets.md": {
       "hash": "77eb2027114d56821cb441b33a691822ec17f69c",
       "translatedAt": "2026-10-24T11:41:28.246Z"
     },
     "cli/forums.md": {
-      "hash": "d401f5fe61c99a0e4be9100d27e43bbe62db99d0",
-      "translatedAt": "2026-08-08T18:57:23.148Z"
+      "hash": "537cd8320cfc415f074c6a6fc758d12e98f443be",
+      "translatedAt": "2026-12-19T12:50:58.456Z"
     },
     "cli/datasets_metadata.md": {
       "hash": "d1c0ba86a31ce71a5ffe4218d52a53e0a39d29bd",
@@ -73,8 +73,8 @@
       "translatedAt": "2026-08-08T18:57:28.257Z"
     },
     "cli/simulation_competitions.md": {
-      "hash": "3e19bddf6e2495085aeb8a12d91e55c17f8e8fe2",
-      "translatedAt": "2026-08-08T18:57:28.406Z"
+      "hash": "635ff927e402b5a7329d455f13bae727e6e9053f",
+      "translatedAt": "2026-12-19T12:51:04.231Z"
     },
     "index.md": {
       "hash": "e9f95f2a05f9c5b9782234a8cba4352e6b66cb56",
@@ -157,8 +157,8 @@
       "translatedAt": "2026-12-16T02:41:36.193Z"
     },
     "skills/references/competitions.md": {
-      "hash": "046e1fe50f51fe63018bd5aaedd7239d630d4cea",
-      "translatedAt": "2026-12-16T02:41:34.316Z"
+      "hash": "869448b6d1dc9f67ce5a6981893501cce04a45d3",
+      "translatedAt": "2026-12-19T12:51:17.398Z"
     },
     "skills/references/files.md": {
       "hash": "18e1458c6a72dccec8e0e665563902147c263c57",
@@ -197,10 +197,10 @@
       "translatedAt": "2026-08-08T18:58:00.584Z"
     }
   },
-  "updatedAt": "2026-12-18T13:28:39.224Z",
+  "updatedAt": "2026-12-19T12:51:19.439Z",
   "stats": {
-    "translated": 0,
-    "skipped": 49,
+    "translated": 5,
+    "skipped": 44,
     "failed": 0,
     "total": 49
   }

@@ -222,8 +222,8 @@ kaggle competitions submissions [COMPETITION] [options]
 
 **选项：**
 
-- `--page-size <SIZE>`：页面大小。
-- `--page-token <TOKEN>`：页面令牌。
+- `--page-size <SIZE>`：页面大小（最大 200）。
+- `--page-token <TOKEN>`：页面令牌。当有更多提交时，打印为 `Next Page Token = <TOKEN>`，在 stderr 上使用 `-v` 或 `--format csv`/`json`。
 - `-v, --csv`：打印 CSV。
 - `-q, --quiet`：抑制额外输出。
 
@@ -231,6 +231,7 @@ kaggle competitions submissions [COMPETITION] [options]
 
 ```bash
 kaggle competitions submissions titanic -v
+kaggle competitions submissions titanic --page-token <TOKEN>
 ```
 
 **目的：** 查看提交状态和分数。
@@ -247,9 +248,7 @@ kaggle competitions submission-download 12345678 -p submissions
 使用`-p, --path`选择文件夹，`-o, --force`下载，即使是本地
 copy 看起来是当前的，并且 `-q, --quiet` 抑制进度。
 
-## `kaggle competitions leaderboard`
-
-查看或下载比赛排行榜数据。
+## `kaggle competitions leaderboard`查看或下载比赛排行榜数据。
 
 **用途：**
 
@@ -257,7 +256,9 @@ copy 看起来是当前的，并且 `-q, --quiet` 抑制进度。
 kaggle competitions leaderboard [COMPETITION] [options]
 ```
 
-**选项：**- `-s, --show`：显示排行榜顶部行。比赛结束后确定最终排名。
+**选项：**
+
+- `-s, --show`：显示排行榜顶部行。比赛结束后确定最终排名。
 - `-d, --download`：下载完整排行榜。始终是公共排行榜。
 - `--public` 和 `--show` 选择公共排行榜。在没有版本的情况下
   此旗帜（包括2.2.5），使用`--download`获取公众排名。
@@ -317,15 +318,15 @@ kaggle competitions team-submissions 12345
 kaggle competitions episodes <SUBMISSION_ID> [options]
 ```
 
-**参数：**
-
-- `<SUBMISSION_ID>`：提交 ID。找到它与
+**参数：**- `<SUBMISSION_ID>`：提交 ID。找到它与
   `kaggle competitions submissions <competition>`。
 
 **选项：**
 
 - `-v, --csv`：打印 CSV。
-- `-q, --quiet`：抑制额外输出。**示例：**
+- `-q, --quiet`：抑制额外输出。
+
+**示例：**
 
 ```bash
 kaggle competitions episodes 12345678
@@ -400,9 +401,7 @@ kaggle competitions logs 987654 0 -p logs
 kaggle competitions pages list [COMPETITION] [options]
 ```
 
-**选项：**
-
-- `-v, --csv`：打印 CSV。
+**选项：**- `-v, --csv`：打印 CSV。
 - `-q, --quiet`：抑制额外输出。
 - `--content`：显示整页内容。
 - `--page-name <NAME>`：过滤到特定页面，如`description`，
@@ -416,7 +415,9 @@ kaggle competitions pages list titanic --page-name rules --content
 
 # Compatible with 2.2.5
 kaggle competitions pages -c titanic --page-name rules --content
-```**用途：** 检查竞赛页面元数据或检索页面内容。
+```
+
+**用途：** 检查竞赛页面元数据或检索页面内容。
 
 ## 举办比赛
 
@@ -430,10 +431,10 @@ CLI 2.2.5 在 `pages create`、`pages update` 和 `pages delete` 中存在解析
 
 |任务|命令 |
 |---|---|
-|生成`competition-metadata.json`并在创建前对其进行编辑| `init ./my-comp` |
+|生成`competition-metadata.json`并在创建前编辑 | `init ./my-comp` |
 |创建一个未启动的竞赛 | `create -p ./my-comp` |
 |列出主机或授予主机访问权限 | `hosts my-comp`、`host-add my-comp -u alice` |
-|起草页面| `pages create my-comp --page-name rules -f rules.html` |
+|起草页面 | `pages create my-comp --page-name rules -f rules.html` |
 |发布或删除页面 | `pages update my-comp --page-name rules --publish`、`pages delete my-comp --page-name rules` |
 |上传参与者数据 | `data update my-comp -p ./data -m "Initial release"` |
 |上传私人评分解决方案并检查准备情况 | `solution create my-comp -p solution.csv`、`solution status my-comp` |
@@ -442,9 +443,7 @@ CLI 2.2.5 在 `pages create`、`pages update` 和 `pages delete` 中存在解析
 
 将 `my-comp` 替换为 `create` 返回的段。保留私有解决方案
 在参与者数据文件夹之外。使用未来的 ISO 8601 时间，例如
-`2030-01-01T00:00:00Z`。省略 `--at` 会立即启动。
-
-## 竞赛讨论命令
+`2030-01-01T00:00:00Z`。省略 `--at` 会立即启动。## 竞赛讨论命令
 
 ### `kaggle competitions topics list`
 
@@ -456,7 +455,9 @@ CLI 2.2.5 在 `pages create`、`pages update` 和 `pages delete` 中存在解析
 kaggle competitions topics list [COMPETITION] [options]
 ```
 
-**参数：**- `[COMPETITION]`：竞赛子弹。如果省略，则默认竞争来自
+**参数：**
+
+- `[COMPETITION]`：比赛子弹。如果省略，则默认竞争来自
   可以使用配置。
 
 **选项：**
@@ -475,7 +476,7 @@ kaggle competitions topics list titanic --sort-by recent -p 2
 
 **目的：** 在打开特定主题之前浏览竞赛讨论。
 
-没有 `list` 的 `kaggle competitions topics` 可用作
+`kaggle competitions topics` 没有 `list` 可作为快捷方式
 列出主题。
 
 ### `kaggle competitions topics show`
@@ -496,7 +497,7 @@ kaggle competitions topics show <TOPIC_REF> [TOPIC_ID] [options]
 
 **选项：**
 
-- `--page-size <SIZE>`：返回的评论数。
+- `--page-size <SIZE>`：要返回的评论数。
 - `--page-token <TOKEN>`：页面令牌。
 - `-v, --csv`：打印 CSV。
 - `-q, --quiet`：抑制额外输出。
@@ -520,13 +521,13 @@ kaggle competitions topics show titanic 12345
 kaggle competitions topic-messages [COMPETITION] <TOPIC_ID> [options]
 ```
 
-**参数：**
-
-- `[COMPETITION]`：竞赛子弹。如果省略，则默认竞争来自
+**参数：**- `[COMPETITION]`：比赛子弹。如果省略，则默认竞争来自
   可以使用配置。
 - `<TOPIC_ID>`：讨论主题 ID。
 
-**选项：**- `-s, --sort-by <SORT>`：`hot`、`new`、`old`、`top` 之一。
+**选项：**
+
+- `-s, --sort-by <SORT>`：`hot`、`new`、`old`、`top` 之一。
 - `-n, --page-size <SIZE>`：返回的最大顶级消息； `-1` 适合所有人。
 - `-v, --csv`：打印 CSV。
 - `-q, --quiet`：抑制额外输出。

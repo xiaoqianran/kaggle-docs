@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-18T13:28:39.173Z",
+  "fetchedAt": "2026-12-19T12:50:39.326Z",
   "sources": {
     "llms": "https://www.kaggle.com/llms.txt",
     "platform": "https://www.kaggle.com/docs",
@@ -102,7 +102,7 @@
     },
     {
       "rel": "cli/changelog.md",
-      "bytes": 29710,
+      "bytes": 30482,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/CHANGELOG.md",
       "track": "CLI & API"
@@ -130,7 +130,7 @@
     },
     {
       "rel": "cli/competitions.md",
-      "bytes": 14522,
+      "bytes": 15152,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/docs/competitions.md",
       "track": "CLI & API"
@@ -158,7 +158,7 @@
     },
     {
       "rel": "cli/forums.md",
-      "bytes": 2983,
+      "bytes": 3160,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/docs/forums.md",
       "track": "CLI & API"
@@ -221,7 +221,7 @@
     },
     {
       "rel": "cli/simulation_competitions.md",
-      "bytes": 6983,
+      "bytes": 6985,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/docs/simulation_competitions.md",
       "track": "CLI & API"
@@ -256,7 +256,7 @@
     },
     {
       "rel": "skills/references/competitions.md",
-      "bytes": 15199,
+      "bytes": 15388,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/competitions.md",
       "track": "Agent Skills"

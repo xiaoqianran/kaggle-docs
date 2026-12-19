@@ -132,7 +132,7 @@ kaggle competitions download <COMPETITION> [options]
 
 **目的：**
 
-此命令允许您将比赛所需的数据文件下载到本地计算机上。
+此命令允许您将比赛所需的数据文件获取到本地计算机上。
 
 ## `kaggle competitions submit`
 
@@ -150,14 +150,14 @@ kaggle competitions submit <COMPETITION> -f <FILE_NAME> -m <MESSAGE> [options]
 
 **选项：**
 
-* `-k, --kernel <KERNEL>`：要提交的内核（笔记本）名称（用于代码竞赛）。
+* `-k, --kernel <KERNEL>`：要提交的内核（笔记本）的名称（用于代码竞赛）。
 * `-v, --version <VERSION>`：要提交的内核版本（例如`2`）。
 * `-q, --quiet`：抑制详细输出。
 * `--sandbox`：将提交标记为沙盒提交（仅限竞赛主持人/管理员）。
 * `--wait [SECONDS]`：等待提交完成评分，完成后打印公开评分。可以选择以秒为单位传递超时（`0` 或无值 = 最多等待 12 小时，即最大笔记本运行时间）。如果评分失败或达到超时，则退出非零。
 * `--poll-interval <SECONDS>`：等待时状态轮询之间的最大秒数（默认值：`60`，最小值：`5`）。轮询从 5 秒开始并自动增加。
 
-成功提交后，该命令会打印数字提交参考，例如`Submission ref: 12345678`。您可以稍后使用 [⟦T108⟧](#kaggle-competitions-submission) 查看该提交内容。
+成功提交后，该命令会打印数字提交参考，例如`Submission ref: 12345678`。您可以稍后使用 [⟦T109⟧](#kaggle-competitions-submission) 查看该提交内容。
 
 **示例：标准（非代码）竞赛：**
 
@@ -181,7 +181,7 @@ kaggle competitions submit rsna-2024-lumbar-spine-degenerative-classification -f
 kaggle competitions submit house-prices-advanced-regression-techniques -f sample_submission.csv -m "CI run" --wait 600
 ```
 
-一旦提交被评分，该命令就会退出`0`，如果评分失败或达到超时，该命令将退出`0`，因此它可以控制管道。
+一旦提交被评分，该命令就会退出`0`，并且如果评分失败或达到超时，则该命令将退出`0`，因此它可以控制管道。
 
 **目的：**
 
@@ -244,12 +244,15 @@ Submission Date: 2026-07-19 12:00:00
 kaggle competitions submissions <COMPETITION> [options]
 ```
 
-**参数：*** `<COMPETITION>`：竞赛网址后缀（例如，`house-prices-advanced-regression-techniques`）。
+**参数：*** `<COMPETITION>`：竞赛URL后缀（例如，`house-prices-advanced-regression-techniques`）。
 
 **选项：**
 
 * `-v, --csv`：以 CSV 格式打印结果。
+* `--format <FORMAT>`：输出格式（`csv`、`table`、`json` 或场投影）。参见[output_format.md](./output_format.md)。
 * `-q, --quiet`：抑制详细输出。
+* `--page-size <PAGE_SIZE>`：页面上显示的提交数量（最多：200）。
+* `--page-token <PAGE_TOKEN>`：结果分页的页面令牌。当有更多提交时，该命令会在 stderr 上打印 `Next Page Token = <PAGE_TOKEN>` 和 `-v` 或 `--format csv`/`json`，以便输出保持可解析状态。
 
 **示例：**
 
@@ -257,6 +260,12 @@ kaggle competitions submissions <COMPETITION> [options]
 
 ```bash
 kaggle competitions submissions house-prices-advanced-regression-techniques -v -q
+```
+
+使用上一页打印的令牌显示下一页：
+
+```bash
+kaggle competitions submissions house-prices-advanced-regression-techniques --page-token <PAGE_TOKEN>
 ```
 
 **目的：**
@@ -277,10 +286,8 @@ kaggle competitions submission-download <SUBMISSION_ID> [options]
 
 * `<SUBMISSION_ID>`：由`kaggle competitions submit`打印的数字提交id，或由`kaggle competitions submissions <COMPETITION>`列出的数字提交id。
 
-**选项：**
-
-* `-p, --path <PATH>`：将文件下载到的文件夹。默认为当前工作目录的 Kaggle 下载位置。
-* `-o, --force`：即使本地副本已存在也下载（跳过最新检查）。
+**选项：*** `-p, --path <PATH>`：将文件下载到的文件夹。默认为当前工作目录的 Kaggle 下载位置。
+* `-o, --force`：即使本地副本已存在，也要下载（跳过最新检查）。
 * `-q, --quiet`：抑制详细输出。
 
 **示例：**
@@ -307,16 +314,16 @@ kaggle competitions leaderboard <COMPETITION> [options]
 
 **参数：**
 
-* `<COMPETITION>`：竞赛网址后缀（例如，`titanic`）。**选项：**
+* `<COMPETITION>`：竞赛网址后缀（例如，`titanic`）。
 
-* `-s, --show`：在控制台中显示排行榜的顶部。比赛结束后，这就是最终的排行榜，这是比赛页面默认显示的内容。
+**选项：*** `-s, --show`：在控制台中显示排行榜的顶部。比赛结束后，这就是最终的排行榜，这是比赛页面默认显示的内容。
 * `-d, --download`：将整个排行榜下载到 CSV 文件。这始终是公共排行榜。
 * `--public`：返回公共排行榜而不是最终排行榜。只有在比赛结束后才会产生影响。
 * `-p, --path <PATH>`：下载排行榜的文件夹（如果使用`-d`）。
-* `-v, --csv`：以 CSV 格式打印结果（与`-s` 一起使用）。
+* `-v, --csv`：以CSV格式打印结果（与`-s`一起使用）。
 * `-q, --quiet`：抑制详细输出。
 
-在一场结束的比赛中，`--show`和`--download`返回不同的排行榜，因为一个是最终排名，另一个是公开分数。将 `--public` 传递给 `--show` 以进行同类比较。
+在一场结束的比赛中，`--show`和`--download`返回不同的排行榜，因为一个是最终排名，另一个是公开分数。将 `--public` 传递给 `--show` 进行同类比较。
 
 **示例：**
 
@@ -344,13 +351,13 @@ kaggle competitions leaderboard <COMPETITION> [options]
 
 ## `kaggle competitions topics list`
 
-列出竞赛的讨论主题。**用途：**
+列出竞赛的讨论主题。
+
+**用途：**
 
 ```bash
 kaggle competitions topics list [COMPETITION] [options]
-```
-
-注意：支持`kaggle competitions topics`（不带`list`子命令）作为列出默认竞赛主题的快捷方式（通过`kaggle config set competition`配置）。
+```注意：支持`kaggle competitions topics`（不带`list`子命令）作为列出默认竞赛主题的快捷方式（通过`kaggle config set competition`配置）。
 
 **参数：**
 
@@ -432,7 +439,7 @@ kaggle competitions topic-messages <COMPETITION> <TOPIC_ID> [options]
 
 * `-s, --sort-by <SORT_BY>`：排序顺序。有效选项：`best`、`new`、`old`。
 * `-n, --page-size <PAGE_SIZE>`：返回的最大顶级消息； `-1` 适合所有人。
-* `-v, --csv`：以 CSV 格式打印结果。
+* `-v, --csv`：以CSV格式打印结果。
 * `-q, --quiet`：抑制详细输出。
 
 **示例：**
