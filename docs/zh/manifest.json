@@ -9,12 +9,12 @@
       "translatedAt": "2026-08-12T08:07:51.752Z"
     },
     "cli/benchmarks.md": {
-      "hash": "633bc07166448633c5fccc5d369e6ac704cd59d5",
-      "translatedAt": "2026-08-08T18:57:19.485Z"
+      "hash": "1da3e1ab467f65fe14844763f0f4f742da6aba17",
+      "translatedAt": "2026-12-21T16:24:04.182Z"
     },
     "cli/changelog.md": {
-      "hash": "54906a832a909f193ab8ad5ea617f0035f4c5e95",
-      "translatedAt": "2026-12-19T12:51:19.439Z"
+      "hash": "1665c4f1a9461e1102da9cf75ecb6a0e2c997d93",
+      "translatedAt": "2026-12-21T16:24:11.501Z"
     },
     "cli/configuration.md": {
       "hash": "ef6045937447d00d4e41c73a894ef5dc75c10020",
@@ -185,8 +185,8 @@
       "translatedAt": "2026-12-16T02:41:39.020Z"
     },
     "skills/references/benchmarks.md": {
-      "hash": "39bb1c4f35b174edc18f0186cf2f8f222e9c1456",
-      "translatedAt": "2026-12-16T02:41:37.025Z"
+      "hash": "a6fac54bd59e7e037fce74d87a290bc7c4bfaf57",
+      "translatedAt": "2026-12-21T16:24:27.271Z"
     },
     "skills/references/models.md": {
       "hash": "17bbeac653ca1dc34b6c8908000cf031a15795a2",
@@ -197,10 +197,10 @@
       "translatedAt": "2026-08-08T18:58:00.584Z"
     }
   },
-  "updatedAt": "2026-12-20T12:56:15.635Z",
+  "updatedAt": "2026-12-21T16:24:27.271Z",
   "stats": {
-    "translated": 0,
-    "skipped": 49,
+    "translated": 3,
+    "skipped": 46,
     "failed": 0,
     "total": 49
   }

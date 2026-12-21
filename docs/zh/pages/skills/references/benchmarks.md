@@ -23,7 +23,7 @@ kaggle benchmarks (alias: kaggle b)
 │   ├── run           — Run a task against model(s)
 │   ├── list          — List your benchmark tasks
 │   ├── status        — Show task details and per-model run status
-│   ├── download      — Download completed run outputs
+│   ├── download      — Download completed run outputs (or agent trajectories with --trajectories)
 │   ├── log / logs    — View execution logs for runs
 │   ├── models        — List available benchmark models
 │   ├── delete        — Delete a task (not yet supported by server)
@@ -69,7 +69,7 @@ kaggle b init -y
 - `LLM_DEFAULT_EVAL` — 默认评估模型 slug
 - `LLMS_AVAILABLE` — 可用模型段的逗号分隔列表**⚠ 注意：** `LLMS_AVAILABLE` 是用于本地开发和测试的精选模型子集 - 它**不是**完整的模型列表，并且模型代理令牌 (`MODEL_PROXY_API_KEY`) 适用于所有模型，而不仅仅是列出的模型。使用 `kaggle b t models` 列出每个可用模型，并使用 `kaggle b t run` 在 Kaggle 基础设施上对其中任何模型执行（笔记本中可用的模型相同）。
 
-**⚠ 注意：** 环境变量 **附加** 到 env 文件中。当通过 `dotenv` 加载时，最后一个值获胜，因此重新运行 `init` 或 `auth` 是安全的。随着时间的推移，文件可能会积累重复的条目；如果需要，请手动清理。
+**⚠ 注意：** 环境变量 **附加** 到 env 文件中。当通过`dotenv`加载时，最后一个值获胜，因此重新运行`init`或`auth`是安全的。随着时间的推移，文件可能会积累重复的条目；如果需要，请手动清理。
 
 **与示例文件在同一目录中生成的文件：**
 - `example_task.py` — 使用 `@task` 装饰器的入门基准测试任务
@@ -291,7 +291,7 @@ Errors:
 
 **任务创建失败：**当任务本身创建失败时
 （例如`KERNEL_WITHOUT_RUN`、`NO_MODEL_SPECIFIED`、`VALIDATION_FAILED`、
-`ERRORED`），`Status:` 行显示失败 *kind* （标题大小写
+`ERRORED`），`Status:`行显示失败*种类*（标题大小写
 enum），并在其下方附加一个 `Error:` 行，其中包含服务器提供的
 `creation_error_message` — 例如：
 
@@ -351,9 +351,49 @@ kaggle b t download my-task --include-source
 - 进度呈现为具有 `Model | File | Size | Progress` 列的表格。 `Size` 是运行输出目录提取的磁盘大小。
 - 已下载的运行将被跳过（使用`--force`重新下载）并在表中显示为`Cached`行
 - 损坏的拉链显示为 `Bad zip` 行；原始的`.zip`保存在磁盘上并处理下一次运行
-- 如果传递了 `-s` 但缓存运行的目录缺少源笔记本 (`__notebook__.ipynb` / `__notebook_source__.ipynb`)，则缓存行保持不变，并在摘要后打印提示： `Tip: N cached run(s) lack source notebooks. Re-run with -f -s to fetch them.` — 一起使用 `-f -s` 将源笔记本回填到现有缓存运行中。
+- 如果传递了 `-s`，但缓存运行的目录缺少源笔记本 (`__notebook__.ipynb` / `__notebook_source__.ipynb`)，则缓存行保持不变，并在摘要后打印提示： `Tip: N cached run(s) lack source notebooks. Re-run with -f -s to fetch them.` — 一起使用 `-f -s` 将源笔记本回填到现有缓存运行中。
 - 没有可下载的运行（全部仍在进行中）：`No downloadable runs yet — N run(s) still in progress. Use 'kaggle b t status my-task' to check progress.`
 - 根本没有运行：`No runs found for task 'my-task'. Use 'kaggle b t run my-task' to start one.`
+
+#### `kaggle benchmarks tasks download --trajectories`
+
+将任务版本最新运行（每个模型一次运行）的代理轨迹下载为单个 zip，而不是运行输出。
+
+**用途：**
+
+```bash
+kaggle benchmarks tasks download <TASK> --trajectories [options]
+```
+
+**示例：**
+
+```bash
+# Download trajectories for the latest task version
+kaggle b t download my-task --trajectories
+
+# Download a specific version into a custom directory
+kaggle b t download my-task --trajectories -v 3 -o ./results
+
+# Keep the zip instead of extracting it
+kaggle b t download my-task --trajectories --no-extract
+```**选项（仅限`--trajectories`）：**
+- `-v, --version <VERSION>`：任务版本号（默认：最新版本）
+- `--no-extract`：保留`trajectories.zip`而不是提取它
+- `-o`和`-f`用作运行输出； `-m/--model` 和 `-s/--include-source` 被拒绝
+
+**输出目录结构：**
+```
+<output>/<task>/<version>/trajectories/       (or <output>/<task>/<version>/trajectories.zip with --no-extract)
+   ├── runs.json                             (candidate, runId, state, scores, trial names per run)
+   └── <model>/<trial>/...                   (trajectory files)
+```
+
+**行为详情：**
+- 如果没有`-v`，则首先查找最新版本并用于请求和目录名称
+- 从`runs.json`打印`Model | Trials | State`表，然后打印`Done: N trial(s) across M run(s).`
+- 已下载的轨迹将被跳过（使用`--force`重新下载）；下载失败或损坏会保留以前的副本
+- 只有运行记录代理轨迹的任务（例如 Harbor 任务）才有。当结果没有轨迹或轨迹总数超过 1 GiB 时，命令失败并显示服务器消息
+- 来自轨迹端点的 403/404：尚未为帐户启用轨迹下载，或者用户没有下载任务结果的权限
 
 ### `kaggle benchmarks tasks log`
 
@@ -379,10 +419,10 @@ kaggle b t logs my-task -m gemini-2.5-pro -m claude-sonnet-4
 ```
 
 **参数：**
-- `<TASK>`（位置，必需）：任务名称/slug（例如`my-task`）
+- `<TASK>`（位置，必需）：任务名称/slug（例如`my-task`）**选项：**
+- `-m, --model <MODEL>`（例如`gemini-2.5-pro`）：将日志过滤到特定模型。对多个模型重复此操作。如果省略，则显示所有运行的日志。
 
-**选项：**
-- `-m, --model <MODEL>`（例如`gemini-2.5-pro`）：将日志过滤到特定模型。对多个模型重复此操作。如果省略，则显示所有运行的日志。**别名：** `log`、`logs`
+**别名：** `log`、`logs`
 
 **目的：** 检查每次运行的执行日志以进行调试。
 
@@ -408,9 +448,7 @@ kaggle benchmarks quota
 kaggle b quota --format json
 ```
 
-### `kaggle benchmarks leaderboard`
-
-通过基准句柄并选择`--show`作为终端输出或
+### `kaggle benchmarks leaderboard`通过基准句柄并选择`--show`作为终端输出或
 `--download` 对于 CSV 文件。使用`--version`选择基准版本
 和`-p, --path`选择下载文件夹。
 
@@ -428,7 +466,9 @@ kaggle b leaderboard owner/my-benchmark --download -p results
 kaggle benchmarks tasks list [options]
 ```
 
-**选项：**- `--name-regex <REGEX>`：通过正则表达式过滤任务名称。
+**选项：**
+
+- `--name-regex <REGEX>`：通过正则表达式过滤任务名称。
 - `--status <STATUS>`：按创建状态过滤：`queued`、`running`、`completed`、`errored`。
 - `--page-size <SIZE>`：交互式寻呼机中每页的任务。默认为 20。
 - `--all`：一次打印每个任务并跳过交互式寻呼机。
@@ -479,7 +519,7 @@ kaggle benchmarks tasks models
 kaggle b t models
 ```
 
-**目的：** 查找`kaggle benchmarks tasks run`接受的模型段。
+**目的：**查找`kaggle benchmarks tasks run`接受的模型段。
 
 **输出：** 包含列的表：Slug、显示名称
 
@@ -506,9 +546,7 @@ kaggle benchmarks tasks delete <TASK> [options]
 ```bash
 kaggle b t delete my-task
 kaggle b t delete my-task -y   # skip confirmation
-```
-
-**目的：** 请求删除任务。当前服务器行为不支持它。
+```**目的：** 请求删除任务。当前服务器行为不支持它。
 
 **注意：** 服务器尚不支持删除。当前打印：`Delete is not supported by the server yet.`
 
@@ -524,7 +562,9 @@ kaggle benchmarks tasks publish <TASK> [options]
 
 **参数：**
 
-- `<TASK>`（位置，必需）：任务名称/slug。**示例：**
+- `<TASK>`（位置，必需）：任务名称/slug。
+
+**示例：**
 
 ```bash
 # Publish a task and its backing notebook (default)
@@ -543,7 +583,7 @@ kaggle b t publish my-task --no-publish-backing-notebook
 **注释：**
 - 幂等：重新发布已经公开的任务会打印一条消息并成功返回。
 - 不支持通过此命令取消发布。
-- 如果未找到任务，则引发 `ValueError: Task 'my-task' not found. Check the task name and try again. Use 'kaggle b t list' to see your tasks.`
+- 如果未找到任务，则提高 `ValueError: Task 'my-task' not found. Check the task name and try again. Use 'kaggle b t list' to see your tasks.`
 
 ### `kaggle benchmarks topics list`
 
@@ -577,10 +617,8 @@ kaggle b topics list owner/my-benchmark --sort-by recent --page-size 50
 
 **目的：** 在打开特定主题之前浏览基准讨论。
 
-`kaggle benchmarks topics` 没有 `list` 可作为快捷方式
-列出主题。
-
-### `kaggle benchmarks topics show`
+没有 `list` 的 `kaggle benchmarks topics` 可用作
+列出主题。### `kaggle benchmarks topics show`
 
 以树形形式显示基准讨论主题和评论。
 
@@ -596,7 +634,9 @@ kaggle benchmarks topics show <TOPIC_REF> [TOPIC_ID] [options]
   双参数形式。
 - `[TOPIC_ID]`：二参数形式的可选主题 ID。
 
-**选项：**- `--page-size <SIZE>`：返回的评论数。
+**选项：**
+
+- `--page-size <SIZE>`：要返回的评论数。
 - `--page-token <TOKEN>`：页面令牌。
 - `-v, --csv`：打印 CSV。
 - `-q, --quiet`：抑制额外输出。
@@ -632,15 +672,15 @@ kaggle benchmarks topics show owner/my-benchmark 12345
 
 文件中的 `@task(name=...)` 装饰器和 CLI 命令之间的 slug 必须匹配。比较是在 slugified 名称上进行的，因此 `@task(name="My Task")` 与 `kaggle b t push my-task -f file.py` 匹配。
 
-## 模型段标准化
+## 模型段标准化基准模型名称在输入和输出上自动标准化。这使得可以轻松地互换传递各种格式，同时保持显示和目录干净。
 
-基准模型名称在输入和输出上自动标准化。这使得可以轻松地互换传递各种格式，同时保持显示和目录干净。- **灵活输入**：CLI 接受多种格式的型号名称：
-  - **规范弹头（推荐）**：`gemini-2.5-pro` 或 `claude-sonnet-4`
+- **灵活输入**：CLI 接受多种格式的型号名称：
+  - **规范 Slug（推荐）**：`gemini-2.5-pro` 或 `claude-sonnet-4`
   - **带有提供商前缀**：`google/gemini-2.5-pro` 或 `anthropic/claude-sonnet-4`
   - **使用版本/代理`@`符号**：`anthropic/claude-haiku-4-5@20251001`或`claude-sonnet-4-6@default`
-- **统一规范化**：客户端自动删除任何提供者前缀（例如，`google/`或`anthropic/`）并用`-`替换`@`字符以匹配服务器的规范数据库段格式。
+- **统一标准化**：客户端自动删除任何提供者前缀（例如，`google/`或`anthropic/`），并用`-`替换`@`字符，以匹配服务器的规范数据库slug格式。
 - **干净的输出**：
-  - **状态显示**：表格和错误日志显示规范的、带连字符的 slugs（例如，`claude-haiku-4-5-20251001` 和 `gemini-2.0-flash-lite-001`）以提高可读性。
+  - **状态显示**：表格和错误日志显示规范的带连字符的段（例如，`claude-haiku-4-5-20251001`和`gemini-2.0-flash-lite-001`）以提高可读性。
   - **分层下载**：使用规范的 slugs（例如 `./<task>/<version>/claude-haiku-4-5-20251001/<run_id>/`）将运行输出提取到干净的文件夹中，文件夹名称中没有 `@` 或 `/` 符号。
 
 ## 常见工作流程
@@ -666,9 +706,7 @@ kaggle b t status my-task
 kaggle b t download my-task -o ./results
 ```
 
-### 局部迭代循环
-
-在推送到服务器之前，您可以根据模型代理在本地测试您的任务，以尽早捕获错误。这避免了每次更改的推送→运行→等待→下载往返。
+### 局部迭代循环在推送到服务器之前，您可以根据模型代理在本地测试您的任务，以尽早捕获错误。这避免了每次更改的推送→运行→等待→下载往返。
 
 **1.获取凭证：**
 ```bash
@@ -683,7 +721,9 @@ set -a && source .env && set +a
 
 # Run your task file directly with Python
 python task.py
-```**3.检查输出：**
+```
+
+**3.检查输出：**
 - 成功运行会在当前目录中生成`.run.json`文件
 - 断言内联打印通过/失败，以便您可以迭代提示和阈值
 - 错误立即显示在您的终端中 - 无需等待服务器执行

@@ -25,7 +25,7 @@ kaggle benchmarks auth [options]
 
 **选项：**
 
-* `-y, --yes`：自动确认，不提示。
+* `-y, --yes`：自动确认，无需提示。
 * `--env-file <FILE>`：写入环境变量的文件（默认：`.env`）。
 
 **示例：**
@@ -74,12 +74,12 @@ kaggle benchmarks init [options]
 
 **目的：**
 
-除了`auth`写入的三个凭证变量之外，`init`还写入：
+除了`auth`写入的三个凭据变量之外，`init`还写入：
 
 * `LLM_DEFAULT` — 任务的默认模型 slug。
 * `LLM_DEFAULT_EVAL` — 用于评估的默认模型段。
 * `LLMS_AVAILABLE` — 可用模型段的逗号分隔列表。> [!警告]
-> `LLMS_AVAILABLE` 是用于本地开发和测试的精选模型子集 - 它**不是**可用模型的完整集合，并且为本地开发铸造的模型代理代币**仅限于这些模型。要查看所有可用型号，请使用`kaggle benchmarks tasks models`。要针对任何模型（包括那些不在`LLMS_AVAILABLE`中的模型）运行任务，请使用`kaggle benchmarks tasks run`，它在 Kaggle 的基础设施上执行，可以访问完整的模型目录。
+> `LLMS_AVAILABLE` 是用于本地开发和测试的精选模型子集 - 它**不是**可用模型的完整集合，并且为本地开发铸造的模型代理令牌**仅限于这些模型。要查看所有可用型号，请使用`kaggle benchmarks tasks models`。要针对任何模型（包括那些不在`LLMS_AVAILABLE`中的模型）运行任务，请使用`kaggle benchmarks tasks run`，它在 Kaggle 的基础设施上执行，可以访问完整的模型目录。
 
 `init` 还在示例文件旁边创建了两个文件：
 
@@ -102,7 +102,7 @@ kaggle benchmarks quota [options]
 
 **选项：**
 
-* `-v, --csv`：以 CSV 格式打印结果。
+* `-v, --csv`：以CSV格式打印结果。
 * `--format <FORMAT>`：以所选格式打印结果（`csv`、`table`、`json`）。
 
 **示例：**
@@ -115,7 +115,7 @@ Daily    $1.20   $3.80      $5.00    2026-08-08T00:00:00+00:00
 Monthly  $14.50  $85.50     $100.00  2026-09-01T00:00:00+00:00
 ```
 
-**目的：**金额以美元为单位，反映通过模型代理的推理支出 - 这与顶级 `kaggle quota` 命令分开，该命令报告每周 GPU 和 TPU 加速器*小时*。 `remaining` 派生为 `total - used` 并固定在 `$0.00`，因此超额显示为剩余零，而不是负余额。
+**目的：**金额以美元为单位，反映通过模型代理的推理支出 - 这与顶级 `kaggle quota` 命令分开，该命令报告每周 GPU 和 TPU 加速器*小时*。 `remaining` is derived as `total - used` and is clamped at `$0.00`, so an overage shows as zero remaining rather than a negative balance.
 
 ---
 
@@ -137,10 +137,10 @@ kaggle benchmarks leaderboard <BENCHMARK> [options]
 
 * `--version <VERSION>`：基准版本（可选）。
 * `-s, --show`：在终端中显示排行榜。
-* `-d, --download`：以 CSV 文件形式下载排行榜。
+*   `-d, --download`: Download the leaderboard as a CSV file.
 * `-p, --path <DIRECTORY>`：下载排行榜的文件夹（默认为当前工作目录）。
 * `-v, --csv`：以 CSV 格式打印结果（与`--show` 一起使用时）。
-* `--format <FORMAT>`：以特定格式打印结果（例如`json`）。
+*   `--format <FORMAT>`: Print results in a specific format (e.g., `json`).
 
 **示例：**
 
@@ -181,7 +181,7 @@ kaggle benchmarks leaderboard <BENCHMARK> [options]
 |---|---|---|
 | **查看并运行** (`run`、`status`、`download`、`log`) | `my-task`、`owner/my-task` |与您自己的任务或其他用户的公共任务进行交互 |
 | **发布** (`publish`) | `my-task`、`your-username/my-task` |公开您自己的任务（必须是任务所有者） |
-| **创建** (`push`) |仅`my-task` |必须与 Python 源文件中的 `@task(name="...")` 装饰器匹配 |> **Slug 标准化：** 任务名称自动转换为 URL 安全的 slug (`My Task` → `my-task`)。对于 `owner/task` 参数，每个段都是独立的 slugified (`Owner/My Task` → `owner/my-task`)，因此`/` 分隔符被保留。
+| **创建** (`push`) |仅`my-task` |必须与 Python 源文件中的 `@task(name="...")` 装饰器匹配 |> **Slug 标准化：** 任务名称自动转换为 URL 安全的 slug (`My Task` → `my-task`)。对于`owner/task`参数，每个段都是独立的slugified（`Owner/My Task`→`owner/my-task`），因此`/`分隔符被保留。
 
 ### `kaggle benchmarks tasks push`
 
@@ -255,7 +255,7 @@ kaggle benchmarks tasks run <TASK> [options]
 
 **参数：**
 
-* `<TASK>`：任务名称（slug，例如`my-task`或`owner/my-task`）。
+* `<TASK>`：任务名称（slug，例如 `my-task` 或 `owner/my-task`）。
 
 **选项：**
 
@@ -369,7 +369,7 @@ kaggle benchmarks tasks status <TASK> [options]
 
 ### `kaggle benchmarks tasks download`
 
-下载已完成的基准测试运行的输出文件。
+下载已完成的基准测试运行的输出文件，或使用`--trajectories`（任务最新运行的代理轨迹）。
 
 **用途：**
 
@@ -387,6 +387,9 @@ kaggle benchmarks tasks download <TASK> [options]
 * `-o, --output <DIRECTORY>`：将输出文件下载到的目录（默认为当前工作目录）。
 * `-s, --include-source`：同时下载内核会话的源笔记本。
 * `-f, --force`：强制重新下载已完成的运行，覆盖本地文件。
+* `--trajectories`：下载代理轨迹而不是运行输出。参见[Downloading agent trajectories](#downloading-agent-trajectories)。
+* `-v, --version <VERSION>`：其中`--trajectories`为任务版本号（默认为最新版本）。
+* `--no-extract`：使用`--trajectories`，保留下载的`trajectories.zip`，而不是解压它。
 
 **示例：**
 
@@ -394,9 +397,7 @@ kaggle benchmarks tasks download <TASK> [options]
 
     ```bash
     kaggle b t download my-task
-    ```
-
-2. 从另一个用户的公共任务下载输出：
+    ```2. 从另一个用户的公共任务下载输出：
 
     ```bash
     kaggle b t download someuser/their-task
@@ -420,7 +421,9 @@ kaggle benchmarks tasks download <TASK> [options]
     kaggle b t download my-task --force
     ```
 
-**目的：**下载并解压每次完成的运行的输出 zip 存档。文件以分层布局进行组织，其中包括任务的版本号（或`unset`，如果不可用）：
+**目的：**
+
+下载并解压每次完成的运行的输出 zip 存档。文件以分层布局进行组织，其中包括任务的版本号（或`unset`，如果不可用）：
 
 ```
 <output>/<task>/<version>/<model>/<run_id>/
@@ -440,9 +443,7 @@ claude-sonnet-4      claude-sonnet-4/12346/                   2.10MB     Cached
 
 已下载的运行（输出目录存在的位置）将自动跳过 - 它们显示为 `Cached` 行 - 除非使用 `-f` / `--force` 标志，在这种情况下它们将被覆盖。
 
-当使用`--include-source`时，下载的zip还包含内核会话的源文件（例如，`__notebook__.ipynb`和`__notebook_source__.ipynb`）。
-
-如果在上次下载省略了源笔记本后重新使用 `-s` 运行，则不会重新获取缓存的目录，并且 `-s` 标志将被有效忽略。 CLI 检测到这一点并在摘要后打印提示：
+当使用`--include-source`时，下载的zip还包含内核会话的源文件（例如，`__notebook__.ipynb`和`__notebook_source__.ipynb`）。如果在上次下载省略了源笔记本后使用 `-s` 重新运行，则不会重新获取缓存的目录，并且 `-s` 标志将被有效忽略。 CLI 检测到这一点并在摘要后打印提示：
 
 ```
 Tip: 2 cached run(s) lack source notebooks. Re-run with -f -s to fetch them.
@@ -450,9 +451,65 @@ Tip: 2 cached run(s) lack source notebooks. Re-run with -f -s to fetch them.
 
 一起使用 `-f -s` 强制重新下载源笔记本并将其回填到缓存的运行中。
 
+#### 下载代理轨迹
+
+`--trajectories` 将任务版本最新运行的代理轨迹下载为单个存档，而不是运行输出：
+
+```bash
+kaggle benchmarks tasks download <TASK> --trajectories [-v <VERSION>] [-o <DIRECTORY>] [-f] [--no-extract]
+```
+
+`-m/--model` 和 `-s/--include-source` 不能与 `--trajectories` 组合。
+
+**示例：**
+
+1.下载最新版本任务轨迹：
+
+    ```bash
+    kaggle b t download my-task --trajectories
+    ```
+
+2. 将另一个用户任务的特定版本的轨迹下载到自定义目录中：
+
+    ```bash
+    kaggle b t download someuser/their-task --trajectories -v 3 -o ./results
+    ```
+
+3. 将存档保留为 zip 格式，而不是解压它：
+
+    ```bash
+    kaggle b t download my-task --trajectories --no-extract
+    ```获取一个 zip，其中包含每个候选模型最新运行的轨迹文件，以及列出这些运行（候选、运行 ID、状态、分数和试验名称）的 `runs.json` 清单。只有运行记录代理轨迹的任务（例如 Harbor 任务）才可以下载。存档会在任务的版本号下提取。当省略 `-v` 时，CLI 会查找最新版本并将其用于请求和路径：
+
+```
+<output>/<task>/<version>/trajectories/
+   ├── runs.json
+   └── <model>/<trial>/...
+```
+
+使用`--no-extract`，存档将另存为`<output>/<task>/<version>/trajectories.zip`。下载后，CLI 会打印每个模型的试验次数，从`runs.json`读取：
+
+```
+Downloading trajectories for my-task (version 3)
+Saved trajectories to ./my-task/3/trajectories/
+
+Model       Trials  State
+──────────  ──────  ──────────
+gemini-pro       2  Completed
+gpt-5            1  Errored
+
+Done: 3 trial(s) across 2 run(s).
+```
+
+如果轨迹（或者，对于 `--no-extract`，zip）已经在磁盘上，则不会下载任何内容，除非使用 `-f` / `--force`。下载失败或存档损坏会留下任何先前的副本。
+
+当任务结果都没有代理轨迹或轨迹总计超过 1 GiB 时，命令会失败，并显示服务器的解释。 403 或 404 响应意味着您的帐户尚未启用轨迹下载，或者您无权下载任务结果。
+
 ---
 
-### `kaggle benchmarks tasks log`获取基准任务运行的执行日志。
+### `kaggle benchmarks tasks log`
+
+获取基准任务运行的执行日志。
 
 **用途：**
 
@@ -460,9 +517,7 @@ Tip: 2 cached run(s) lack source notebooks. Re-run with -f -s to fetch them.
 kaggle benchmarks tasks log <TASK> [options]
 ```
 
-**参数：**
-
-* `<TASK>`：任务名称（slug，例如`my-task`或`owner/my-task`）。
+**参数：*** `<TASK>`：任务名称（slug，例如`my-task`或`owner/my-task`）。
 
 **选项：**
 
@@ -644,7 +699,7 @@ kaggle benchmarks topics list <BENCHMARK> [options]
 * `-s, --search <SEARCH_TERM>`：搜索查询以过滤主题。
 * `--page-size <PAGE_SIZE>`：每页的项目数。
 * `--page-token <PAGE_TOKEN>`：用于分页的页面标记。
-* `-v, --csv`：以 CSV 格式打印结果。
+* `-v, --csv`：以CSV格式打印结果。
 * `-q, --quiet`：抑制详细输出。
 
 **示例：**

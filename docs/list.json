@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T12:56:15.452Z",
+  "fetchedAt": "2026-12-21T16:23:34.016Z",
   "sources": {
     "llms": "https://www.kaggle.com/llms.txt",
     "platform": "https://www.kaggle.com/docs",
@@ -102,7 +102,7 @@
     },
     {
       "rel": "cli/changelog.md",
-      "bytes": 30482,
+      "bytes": 32489,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/CHANGELOG.md",
       "track": "CLI & API"
@@ -116,7 +116,7 @@
     },
     {
       "rel": "cli/benchmarks.md",
-      "bytes": 24055,
+      "bytes": 26906,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/docs/benchmarks.md",
       "track": "CLI & API"
@@ -249,7 +249,7 @@
     },
     {
       "rel": "skills/references/benchmarks.md",
-      "bytes": 26871,
+      "bytes": 28846,
       "source": "github:Kaggle/kaggle-cli",
       "url": "https://raw.githubusercontent.com/Kaggle/kaggle-cli/main/skills/references/benchmarks.md",
       "track": "Agent Skills"
