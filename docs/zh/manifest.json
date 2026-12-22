@@ -5,16 +5,16 @@
       "translatedAt": "2026-12-02T03:43:27.913Z"
     },
     "cli/competition_creation.md": {
-      "hash": "2a5f8c3a76d0c8a509e2bc55fbc76e07f037da8c",
-      "translatedAt": "2026-08-12T08:07:51.752Z"
+      "hash": "797f5f0ab5ab0298e21e3921044f13e8e3dcc84b",
+      "translatedAt": "2026-12-22T14:41:13.391Z"
     },
     "cli/benchmarks.md": {
       "hash": "1da3e1ab467f65fe14844763f0f4f742da6aba17",
       "translatedAt": "2026-12-21T16:24:04.182Z"
     },
     "cli/changelog.md": {
-      "hash": "1665c4f1a9461e1102da9cf75ecb6a0e2c997d93",
-      "translatedAt": "2026-12-21T16:24:11.501Z"
+      "hash": "cce2713216464a3a99ea2a18d2ff45d77cdfa7f7",
+      "translatedAt": "2026-12-22T14:41:20.772Z"
     },
     "cli/configuration.md": {
       "hash": "ef6045937447d00d4e41c73a894ef5dc75c10020",
@@ -85,8 +85,8 @@
       "translatedAt": "2026-08-08T18:57:29.481Z"
     },
     "kagglehub/CHANGELOG.md": {
-      "hash": "1338c3965deb42b770ae53cdc4bd01fd6ba05e43",
-      "translatedAt": "2026-10-22T12:34:59.170Z"
+      "hash": "cf6b6a3f11445c998c0efb52515c25e26a215a27",
+      "translatedAt": "2026-12-22T14:41:19.135Z"
     },
     "platform/api.md": {
       "hash": "b2ea8da134cb39dca42b40c9c6ee3b82e34d0802",
@@ -197,7 +197,7 @@
       "translatedAt": "2026-08-08T18:58:00.584Z"
     }
   },
-  "updatedAt": "2026-12-21T16:24:27.271Z",
+  "updatedAt": "2026-12-22T14:41:20.772Z",
   "stats": {
     "translated": 3,
     "skipped": 46,

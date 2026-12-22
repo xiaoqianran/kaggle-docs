@@ -2,7 +2,7 @@
 
 # 通过 CLI 举办竞赛
 
-本页记录了在 kaggle-cli 中为新版本添加的面向主机的命令
+本页记录了 kaggle-cli 中为新版本添加的面向主机的命令
 公共竞赛创建 API 端点（kagglesdk 0.1.31+）：
 
 - [⟦T34⟧](#kaggle-competitions-init)
@@ -33,8 +33,10 @@ kaggle competitions create -p ./my-comp
 # → Competition created: https://www.kaggle.com/competitions/my-comp-slug
 
 # 4. Author the description and rules pages.
-kaggle competitions pages create my-comp-slug --name description -f ./description.md --publish
-kaggle competitions pages create my-comp-slug --name rules -f ./rules.md --publish
+kaggle competitions pages create my-comp-slug --page-name description -f ./description.md \
+    --mime-type text/markdown --publish
+kaggle competitions pages create my-comp-slug --page-name rules -f ./rules.md \
+    --mime-type text/markdown --publish
 
 # 5. Update the competition data (train.csv, test.csv, sample_submission.csv, ...).
 kaggle competitions data update my-comp-slug -p ./data -m "Initial release"
@@ -226,7 +228,7 @@ kaggle competitions pages update my-comp --page-name rules --publish
 相同页面名称的第二个`create`将被拒绝。
 
 您可以使用 `kaggle competitions pages` 列出和检查现有页面
-（或显式的`kaggle competitions pages list`），用以下命令修改一个
+（或显式的`kaggle competitions pages list`），修改一个
 [⟦T117⟧](#kaggle-competitions-pages-update)，或
 用 [⟦T118⟧](#kaggle-competitions-pages-delete) 删除一个。
 
@@ -276,7 +278,7 @@ kaggle competitions pages update my-comp --page-name evaluation \
     --new-name scoring
 ```
 
-**注意：**一小部分页面是后端保留的，无法修改
+**注：**一小部分页面是后端保留的，无法修改
 更名；尝试重命名会从服务器返回错误。
 
 ---
@@ -284,7 +286,7 @@ kaggle competitions pages update my-comp --page-name evaluation \
 ## `kaggle competitions pages delete`
 
 从您主办的竞赛中删除页面。提示确认，除非
-`-y/--yes` 通过（与现有的 `kaggle datasets delete` /
+`-y/--yes` 通过（匹配现有的 `kaggle datasets delete` /
 `kaggle kernels delete` 模式）。
 
 **用途：**
@@ -313,7 +315,7 @@ kaggle competitions pages delete my-comp --page-name faq -y
 **注意：**一小部分页面受后端保护，无法修改
 已删除；尝试删除一个会从服务器返回一个错误。
 
-删除是不可恢复的——不存在“恢复删除”。首先列出页面
+删除是不可恢复的——不存在“恢复删除”的情况。首先列出页面
 `kaggle competitions pages list <competition>` 如果您不确定名字。
 
 ---
@@ -518,7 +520,7 @@ kaggle competitions settings update my-comp -f ./tune.yaml
 
 ## `kaggle competitions launch`
 
-发起您主办的比赛。没有`--at`，比赛开始
+发起您主办的竞赛。没有`--at`，比赛开始
 立即。通过 `--at`，后端安排给定 UTC 的启动
 瞬间。
 

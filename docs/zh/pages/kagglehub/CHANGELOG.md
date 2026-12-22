@@ -2,6 +2,12 @@
 
 # 变更日志
 
+## 下一个版本
+
+## v1.0.4（2026 年 12 月 21 日）
+
+* 需要`kagglesdk >= 0.1.40, < 1.0`（与`kaggle-cli`同步）。
+
 ## v1.0.3（2026 年 10 月 21 日）
 
 * 修复当服务器返回 `Last-Modified` 标头时 `competition_download` 与 `AttributeError` 崩溃的问题。
@@ -24,11 +30,11 @@
 
 * 正式发布
 
-## v0.4.3（2026 年 2 月 6 日）
+## v0.4.3（2026 年 2 月 6 日）* `dataset_download`、`model_download`、`notebook_output_download`、`competition_download`添加`output_dir`参数，可直接下载到自定义目录。 （[#283](https://github.com/Kaggle/kagglehub/pull/283)、[#284](https://github.com/Kaggle/kagglehub/pull/284)、[#285](https://github.com/Kaggle/kagglehub/pull/285)）
 
-* `dataset_download`、`model_download`、`notebook_output_download`、`competition_download`添加`output_dir`参数，可直接下载到自定义目录。 （[#283](https://github.com/Kaggle/kagglehub/pull/283)、[#284](https://github.com/Kaggle/kagglehub/pull/284)、[#285](https://github.com/Kaggle/kagglehub/pull/285)）
+## v0.4.2（2026 年 1 月 29 日）
 
-## v0.4.2（2026 年 1 月 29 日）* 重新添加 `set_kaggle_credentials` 方法，以避免根据设置旧凭据对库造成破坏。 ([#281](https://github.com/Kaggle/kagglehub/pull/281))
+* 重新添加 `set_kaggle_credentials` 方法，以避免根据设置旧凭据对库造成破坏。 ([#281](https://github.com/Kaggle/kagglehub/pull/281))
 
 ## v0.4.1（2026 年 1 月 20 日）
 
@@ -56,18 +62,18 @@
 
 ## v0.3.11（2025 年 4 月 1 日）
 
-* 添加 `torchtune` 作为用户代理 ([#237](https://github.com/Kaggle/kagglehub/pull/237))
-
-## v0.3.10（2025 年 2 月 25 日）
+* 添加 `torchtune` 作为用户代理 ([#237](https://github.com/Kaggle/kagglehub/pull/237))## v0.3.10（2025 年 2 月 25 日）
 
 * 修复Colab环境检测逻辑([#230](https://github.com/Kaggle/kagglehub/pull/230))
 
-## v0.3.9（2025 年 2 月 18 日）* 将load_datset重命名为dataset_load ([#228](https://github.com/Kaggle/kagglehub/pull/228))
+## v0.3.9（2025 年 2 月 18 日）
+
+* 将load_datset重命名为dataset_load ([#228](https://github.com/Kaggle/kagglehub/pull/228))
 * 支持[Kaggle Packages](https://www.kaggle.com/discussions/product-announcements/564941) ([#196](https://github.com/Kaggle/kagglehub/pull/196))
 
 ## v0.3.8（2025 年 2 月 13 日）
 
-* 由于依赖性问题，将签名移为可选功能 ([#225](https://github.com/Kaggle/kagglehub/pull/225))
+* 由于依赖性问题，将签名移至可选功能 ([#225](https://github.com/Kaggle/kagglehub/pull/225))
 
 ## v0.3.7（2025 年 1 月 31 日）
 
@@ -96,12 +102,12 @@
 * 添加一个简单的 Colab 数据集缓存解析器 ([#177](https://github.com/Kaggle/kagglehub/pull/177))
 * 添加 `keras_hub` 作为用户代理 ([#176](https://github.com/Kaggle/kagglehub/pull/176))
 
-## v0.3.3（2024 年 10 月 17 日）
-
-* 在 `kaggle.login(...)` ([#173](https://github.com/Kaggle/kagglehub/pull/173)) 提示时隐藏终端中的 API 密钥
+## v0.3.3（2024 年 10 月 17 日）* 在 `kaggle.login(...)` ([#173](https://github.com/Kaggle/kagglehub/pull/173)) 提示时隐藏终端中的 API 密钥
 * 在 Kaggle 笔记本环境中使用 `force_download` 时减少日志垃圾邮件 ([#172](https://github.com/Kaggle/kagglehub/pull/172))
 
-## v0.3.2（2024 年 10 月 15 日）* 如果设置了身份验证环境变量但为空，则回退到下一个身份验证机制 ([#168](https://github.com/Kaggle/kagglehub/pull/168))
+## v0.3.2（2024 年 10 月 15 日）
+
+* 如果设置了身份验证环境变量但为空，则回退到下一个身份验证机制 ([#168](https://github.com/Kaggle/kagglehub/pull/168))
 * `kaggle.whoami()` 在 Kaggle Notebook 环境中返回正确的值 ([#166](https://github.com/Kaggle/kagglehub/pull/166))
 * 使用 Colab 秘密时`kaggle.whoami()`返回正确的值（[#165](https://github.com/Kaggle/kagglehub/pull/165)）
 
@@ -128,16 +134,16 @@
 ## v0.2.8（2024 年 7 月 16 日）
 
 * 在 Kaggle 笔记本中添加了对隐式令牌身份验证的支持 ([#141](https://github.com/Kaggle/kagglehub/pull/141))
-* 改进 Kaggle 和 Colab 环境中缓存模型的日志记录 ([#142](https://github.com/Kaggle/kagglehub/pull/142))
-
-## v0.2.7（2024 年 7 月 1 日）
+* 改进 Kaggle 和 Colab 环境中缓存模型的日志记录 ([#142](https://github.com/Kaggle/kagglehub/pull/142))## v0.2.7（2024 年 7 月 1 日）
 * 修复模型下载错误
 
 ## v0.2.6（2024 年 6 月 10 日）
 
 * 添加对 `.zip` 存档 ([#135](https://github.com/Kaggle/kagglehub/pull/135)) 的支持
 * 减少垃圾邮件记录 ([#124](https://github.com/Kaggle/kagglehub/pull/124))
-* 并行下载模型文件([#122](https://github.com/Kaggle/kagglehub/pull/122))## v0.2.5（2024 年 5 月 2 日）
+* 并行下载模型文件([#122](https://github.com/Kaggle/kagglehub/pull/122))
+
+## v0.2.5（2024 年 5 月 2 日）
 
 * 添加缺少的打包依赖项 ([#115](https://github.com/Kaggle/kagglehub/pull/115))
 * 创建 whoami 方法 ([#114](https://github.com/Kaggle/kagglehub/pull/114))
@@ -170,16 +176,16 @@
 * 修复检测新版本时的消息（[#82](https://github.com/Kaggle/kagglehub/pull/82)）
 * 错误链接到模型详细信息页面（Colab 解析器）([#83](https://github.com/Kaggle/kagglehub/pull/83))
 
-## v0.1.8（2024 年 1 月 31 日）
-
-* 在错误消息中包含模型详细信息页面的 URL ([#80](https://github.com/Kaggle/kagglehub/pull/80))
+## v0.1.8（2024 年 1 月 31 日）* 在错误消息中包含模型详细信息页面的 URL ([#80](https://github.com/Kaggle/kagglehub/pull/80))
 * 如果在这些环境上运行，请将 Kaggle/Colab 添加到用户代理 ([#78](https://github.com/Kaggle/kagglehub/pull/78))
 * 改进 Colab 解析器的日志记录 ([#77](https://github.com/Kaggle/kagglehub/pull/77))
 
 ## v0.1.7（2024 年 1 月 29 日）
 
 * 修复 `model_upload` 与嵌套目录 ([#75](https://github.com/Kaggle/kagglehub/pull/75))
-* 检测`kagglehub`是否有新版本并建议升级([#73](https://github.com/Kaggle/kagglehub/pull/73))## v0.1.6（2024 年 1 月 22 日）
+* 检测`kagglehub`是否有新版本并建议升级([#73](https://github.com/Kaggle/kagglehub/pull/73))
+
+## v0.1.6（2024 年 1 月 22 日）
 
 * 修复`model_upload`中的权限问题并添加集成测试（[#69](https://github.com/Kaggle/kagglehub/pull/69)）
 * 在 `model_upload` ([#62](https://github.com/Kaggle/kagglehub/pull/62)) 中指定许可证为可选
@@ -192,7 +198,7 @@
 * 添加 Colab 模型解析器 ([#53](https://github.com/Kaggle/kagglehub/pull/53))
 * 添加 `kagglehub.model_upload(...)` ([#43](https://github.com/Kaggle/kagglehub/pull/43), [#51](https://github.com/Kaggle/kagglehub/pull/51), [#52](https://github.com/Kaggle/kagglehub/pull/52))
 * 将 `kagglehub` 用户代理添加到 Kaggle API V1 调用 ([#50](https://github.com/Kaggle/kagglehub/pull/50))
-* 将`force_download`选项添加到`kagglehub.model_download()`（[#44](https://github.com/Kaggle/kagglehub/pull/44)）
+* 为`kagglehub.model_download()`添加`force_download`选项（[#44](https://github.com/Kaggle/kagglehub/pull/44)）
 
 ## v0.1.4（2023 年 12 月 11 日）
 
@@ -207,9 +213,7 @@
 
 * 修复笔记本环境检测逻辑([#36](https://github.com/Kaggle/kagglehub/pull/36))
 
-## v0.1.1（2023 年 11 月 30 日）
-
-* 修复了登录凭证验证（[#33](https://github.com/Kaggle/kagglehub/pull/33)、[#34](https://github.com/Kaggle/kagglehub/pull/34)）
+## v0.1.1（2023 年 11 月 30 日）* 修复了登录凭证验证（[#33](https://github.com/Kaggle/kagglehub/pull/33)、[#34](https://github.com/Kaggle/kagglehub/pull/34)）
 
 ## v0.1.0（2023 年 11 月 29 日）
 
@@ -217,10 +221,12 @@
 * 通过笔记本中的 IPyWidgets 登录 ([#28](https://github.com/Kaggle/kagglehub/pull/28))
 * 通过终端提示登录([#23](https://github.com/Kaggle/kagglehub/pull/23))
 * 在 Kaggle Notebook 环境中附加模型 ([#19](https://github.com/Kaggle/kagglehub/pull/19))
-* 支持断点续传([#17](https://github.com/Kaggle/kagglehub/pull/17))
-* 支持无版本模型句柄([#16](https://github.com/Kaggle/kagglehub/pull/16))## v0.0.1a1（2023 年 10 月 26 日）
+* 支持断点续传下载([#17](https://github.com/Kaggle/kagglehub/pull/17))
+* 支持无版本模型句柄([#16](https://github.com/Kaggle/kagglehub/pull/16))
 
-* 通过环境变量或凭证文件登录 ([#9](https://github.com/Kaggle/kagglehub/pull/9))
+## v0.0.1a1（2023 年 10 月 26 日）
+
+* 通过环境变量或凭据文件登录 ([#9](https://github.com/Kaggle/kagglehub/pull/9))
 * 通过HTTP下载公共模型并存储在本地缓存中（[#8](https://github.com/Kaggle/kagglehub/pull/8)，[#12](https://github.com/Kaggle/kagglehub/pull/12)）
 
 ## v0.0.1a0（2023 年 10 月 5 日）
