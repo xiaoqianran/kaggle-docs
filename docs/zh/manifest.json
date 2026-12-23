@@ -197,10 +197,10 @@
       "translatedAt": "2026-08-08T18:58:00.584Z"
     }
   },
-  "updatedAt": "2026-12-22T14:41:20.772Z",
+  "updatedAt": "2026-12-23T14:28:14.993Z",
   "stats": {
-    "translated": 3,
-    "skipped": 46,
+    "translated": 0,
+    "skipped": 49,
     "failed": 0,
     "total": 49
   }
