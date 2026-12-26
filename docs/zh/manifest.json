@@ -13,8 +13,8 @@
       "translatedAt": "2026-12-21T16:24:04.182Z"
     },
     "cli/changelog.md": {
-      "hash": "cce2713216464a3a99ea2a18d2ff45d77cdfa7f7",
-      "translatedAt": "2026-12-22T14:41:20.772Z"
+      "hash": "18dc3fb2d251330275a922bf2fecb038e5ab3a89",
+      "translatedAt": "2026-12-26T13:51:23.773Z"
     },
     "cli/configuration.md": {
       "hash": "ef6045937447d00d4e41c73a894ef5dc75c10020",
@@ -53,8 +53,8 @@
       "translatedAt": "2026-08-08T18:57:25.444Z"
     },
     "cli/kernels.md": {
-      "hash": "2c69a27e223946737570f361407dc6b40332d1b6",
-      "translatedAt": "2026-10-23T12:13:59.997Z"
+      "hash": "9e4935be5b3fbc3081c49bf9f0aa407a78d739db",
+      "translatedAt": "2026-12-26T13:51:15.467Z"
     },
     "cli/models_metadata.md": {
       "hash": "68440df72296385d274a63a48b5a5e00e7e6b593",
@@ -197,10 +197,10 @@
       "translatedAt": "2026-08-08T18:58:00.584Z"
     }
   },
-  "updatedAt": "2026-12-25T14:22:26.967Z",
+  "updatedAt": "2026-12-26T13:51:23.773Z",
   "stats": {
-    "translated": 0,
-    "skipped": 49,
+    "translated": 2,
+    "skipped": 47,
     "failed": 0,
     "total": 49
   }

@@ -5,71 +5,73 @@
 
 ### 下一步
 
+* 修复`kaggle kernels list`中的`--language`、`--kernel-type`和`--output-type`与`--search`一起使用时的问题。语言或输出类型不匹配，`--kernel-type notebook` 返回脚本。还在 `--output-type` 帮助和文档中列出 `visualization` 而不是 `visualizations`，后者从未被接受
+
 ### 2.2.6
 
-* 在竞赛创建演练中使用`--page-name`代替`--name`(`docs/competition_creation.md`)
-* 使`kaggle kernels status`、`output`、`logs`的“Permission 'kernels.get' was returned”错误适合所有笔记本。它表示最可能的原因是基准排行榜的`benchmark_task_slug`，它仅适用于基准任务。现在，它表示该 slug 要么不匹配笔记本，要么命名帐户可能看不到的笔记本，将内核显示为已解析（裸 slug 解析为配置的用户），并将发出请求的帐户命名为
-* 当提交较多时，打印`kaggle competitions submissions`中的下一页标记。该命令使用了`--page-token`，但从未打印令牌，因此只能列出第一页，最多 200 个提交。使用 `-v` 或 `--format csv`/`json`，标记将转到 stderr，以便输出保持可解析状态
-* 当 `kaggle kernels logs` 发现没有保存的日志时（例如，当会话排队或运行时），打印指向 `-f` 的 stderr 提示
-* 在`kaggle datasets download`期间显示`License(s):`下方的任何服务器提供的`download_notice`，将`dataset_version_number`转发到`ApiGetDatasetMetadataRequest`进行版本固定下载，并将`kagglesdk`提升到`>= 0.1.40`
-* 修复`kaggle competitions pages`位置竞争参数解析（`pages <comp>`、`pages list <comp>`、`pages create/update/delete <comp> ...`）并修复 CLI 帮助文本中的杂散引号/双空格* 强化数据集涵盖图像头解析和`kaggle datasets metadata --update`中的窄裁剪保护
+* Use `--page-name` instead of `--name` in the competition creation walkthrough (`docs/competition_creation.md`)
+* Make the "Permission 'kernels.get' was denied" error of `kaggle kernels status`, `output` and `logs` fit every notebook. It said the most likely cause was the benchmark leaderboard's `benchmark_task_slug`, which only applies to benchmark tasks.现在，它表示该 slug 要么不匹配笔记本，要么命名帐户可能看不到的笔记本，将内核显示为已解析（裸 slug 解析为配置的用户），并将发出请求的帐户命名为
+* 当提交较多时，打印`kaggle competitions submissions`中的下一页标记。该命令使用了`--page-token`，但从未打印令牌，因此只能列出第一页，最多 200 个提交。使用 `-v` 或 `--format csv`/`json` 标记将转到 stderr，以便输出保持可解析
+* 当 `kaggle kernels logs` 发现没有保存的日志时（例如，当会话排队或运行时），打印指向 `-f` 的 stderr 提示* 在`kaggle datasets download`期间显示`License(s):`下方的任何服务器提供的`download_notice`，将`dataset_version_number`转发到`ApiGetDatasetMetadataRequest`进行版本固定下载，并将`kagglesdk`提升到`>= 0.1.40`
+* 修复`kaggle competitions pages`位置竞争参数解析（`pages <comp>`、`pages list <comp>`、`pages create/update/delete <comp> ...`）并修复 CLI 帮助文本中的杂散引号/双空格
+* 强化数据集涵盖图像头解析和`kaggle datasets metadata --update`中的窄裁剪保护
 * 当磁盘上已有另一个副本时，下载`kaggle datasets download`和`kaggle models instances versions download`中请求的版本，并在解析下载路径时解码URL编码的文件名
 * 当数据集、内核和模型写入命令失败时退出非零
 * 当拉入具有现有 `kernel-metadata.json` 的目录时，防止 `kaggle kernels pull` 覆盖另一个内核的本地代码文件
 * 使用可操作的错误消息预先验证 `kaggle.json` 和 `access_token` (`KAGGLE_API_TOKEN`) 中的凭证格式，并重新提示无效的确认答案而不是取消
-* 将 `kaggle kernels push` 限制为 Python (`python`) 并从文档中删除已删除的 R/Julia 推送选项； `datasets files` / `datasets download` 帮助中的文档 `owner/dataset-name/version-number`，修复论坛/竞赛主题文档示例，并刷新 Kaggle CLI 技能文档
-* 当文件夹已包含输出文件的较新副本时，在 `kaggle kernels output <owner>/<kernel>/<version>` 中下载请求的版本。它打印“跳过，发现最近修改的本地副本”并将文件保留在磁盘上，这可能是另一个版本的输出* 将`KGAT_`访问令牌的用户名（来自`~/.kaggle/access_token`或`KAGGLE_API_TOKEN`）缓存在Kaggle配置目录的`access_token_cache.json`中，因此命令不再在每次运行时调用`OAuthService/IntrospectToken`。缓存由令牌的 SHA-256 哈希值作为密钥，因此它永远不会保存令牌本身，并且会再次查找替换的令牌。 24 小时后、令牌过期或服务器通过 401 拒绝令牌时，条目将被删除
-* 在每个平台上以 UTF-8 格式读取元数据文件（`dataset-metadata.json`、`kernel-metadata.json`、`model-metadata.json`...）和 `kaggle benchmarks tasks push` 任务文件，无论是否带有 BOM。在 Windows 上，它们是在 ANSI 代码页中读取的，因此非 ASCII 文本会出现乱码，或者命令失败并显示 `UnicodeDecodeError`。另一种编码的文件现在会引发“<file> 不是 UTF-8 编码，请将其重新保存为 UTF-8”
-* 将数据集封面图像和缩略图裁剪适合`kaggle datasets metadata --update`中的图像。它们始终是左上角的 560x280 像素和 x=140 处的 280x280 正方形，因此较大的图像仅显示其左上角。现在，每个裁剪都是其比例的最大居中矩形，对于 560x280 图像而言，该比例保持不变* 将 `--trajectories` 添加到 `kaggle benchmarks tasks download` (`kaggle b t download <task> --trajectories`)，它将任务版本最新运行的代理轨迹及其 `runs.json` 清单下载到 `<output>/<task>/<version>/trajectories/` 中，并打印每个模型的试验次数。使用 `-v/--version` 选择版本并使用 `--no-extract` 保留拉链。需要`kagglesdk >= 0.1.39`
-* 修复与 `python-dateutil` 4.0.0 或更高版本一起安装时，每个 `kaggle` 命令因 `ModuleNotFoundError: No module named 'six'` 失败的问题。 `kaggle.models.upload_file`在没有声明的情况下导入了`six`，仅通过`python-dateutil`获得了它，在4.0.0中删除了`six`
-* 显示游戏竞技场排行榜`kaggle benchmarks leaderboard`中的每一列（`kaggle/game-arena`，`kaggle/chess-text`，`kaggle/poker-heads-up`，...）。他们的专栏共享一个空任务块，因此除了最后一个之外的所有专栏都塌陷为一个，并且标题分数从 `--show` 和 `--download` 中删除
-* 在确认或 API 访问之前验证`kaggle kernels delete`中的裸块，并在未配置用户名时要求显式所有者
-* 拒绝 `kaggle kernels delete` 中的内核版本号，包括仅包含空格的版本号，以防止在针对单个版本时无意中删除整个内核，并停止在 `kernels delete` 和 `kernels topics list` 帮助中公布版本
-* 当推送从 CPU/GPU 会话中拉出的 TPU 笔记本时，清除陈旧的 CPU/GPU 图像引脚* 将`--public`添加到`kaggle competitions leaderboard`，这将返回`--show`的公共排行榜。一旦比赛结束，`--show`返回最终排行榜，`--download`返回公共排行榜，两者都没有说明是哪一个
-* 修复当路径使用正斜杠时，`kaggle datasets create/version`（和其他上传）在 Windows 上使用 `[Errno 2] No such file or directory` 失败的问题，例如来自 Git Bash 的 `C:/data`：可恢复上传状态文件名保留 `/` 分隔符并指向不存在的子目录
+* 将 `kaggle kernels push` 限制为 Python (`python`) 并从文档中删除已删除的 R/Julia 推送选项； `datasets files` / `datasets download` 帮助中的文档 `owner/dataset-name/version-number`，修复论坛/竞赛主题文档示例，并刷新 Kaggle CLI 技能文档* Download the requested version in `kaggle kernels output <owner>/<kernel>/<version>` when the folder already holds a newer copy of an output file.它打印“跳过，发现最近修改的本地副本”并将文件保留在磁盘上，这可能是另一个版本的输出
+* 在 Kaggle 配置目录的 `access_token_cache.json` 中缓存 `KGAT_` 访问令牌（来自 `~/.kaggle/access_token` 或 `KAGGLE_API_TOKEN`）的用户名，因此命令不再在每次运行时调用 `OAuthService/IntrospectToken`。 The cache is keyed by a SHA-256 hash of the token, so it never holds the token itself, and a replaced token is looked up again. 24 小时后、令牌过期或服务器通过 401 拒绝令牌时，条目将被删除
+* 在每个平台上以 UTF-8 格式读取元数据文件（`dataset-metadata.json`、`kernel-metadata.json`、`model-metadata.json`...）和 `kaggle benchmarks tasks push` 任务文件，无论是否带有 BOM。 On Windows they were read in the ANSI code page, so non-ASCII text was garbled or the command failed with `UnicodeDecodeError`.另一种编码的文件现在会引发“<file>不是 UTF-8 编码，请将其重新保存为 UTF-8”* 将数据集封面图像和缩略图裁剪适合`kaggle datasets metadata --update`中的图像。它们始终是左上角的 560x280 像素和 x=140 处的 280x280 正方形，因此较大的图像仅显示其左上角。现在，每个裁剪都是其比例的最大居中矩形，对于 560x280 图像而言，该比例保持不变
+* 将 `--trajectories` 添加到 `kaggle benchmarks tasks download` (`kaggle b t download <task> --trajectories`)，它将任务版本最新运行的代理轨迹及其 `runs.json` 清单下载到 `<output>/<task>/<version>/trajectories/` 中，并打印每个模型的试验次数。使用 `-v/--version` 选择版本并使用 `--no-extract` 保留拉链。 Requires `kagglesdk >= 0.1.39`
+* 修复与 `python-dateutil` 4.0.0 或更高版本一起安装时，每个 `kaggle` 命令因 `ModuleNotFoundError: No module named 'six'` 失败的问题。 `kaggle.models.upload_file`在没有声明的情况下导入了`six`，仅通过`python-dateutil`获得，在4.0.0中删除了`six`
+* 显示游戏竞技场排行榜`kaggle benchmarks leaderboard`中的每一列（`kaggle/game-arena`，`kaggle/chess-text`，`kaggle/poker-heads-up`，...）。他们的专栏共享一个空任务块，因此除了最后一个之外的所有专栏都塌陷为一个，并且标题分数从`--show`和`--download`删除
+* 在确认或 API 访问之前验证`kaggle kernels delete`中的裸块，并在未配置用户名时要求明确的所有者* Reject kernel version numbers in `kaggle kernels delete`, including whitespace-only ones, to prevent unintentionally deleting an entire kernel when targeting a single version, and stop advertising a version in the `kernels delete` and `kernels topics list` help
+* Clear stale CPU/GPU image pins when pushing a TPU notebook pulled from a CPU/GPU session
+* Add `--public` to `kaggle competitions leaderboard`, which returns the public leaderboard from `--show`.一旦比赛结束，`--show`返回最终排行榜，`--download`返回公共排行榜，两者都没有说明是哪一个
+* Fix `kaggle datasets create/version` (and other uploads) failing on Windows with `[Errno 2] No such file or directory` when the path uses forward slashes, such as `C:/data` from Git Bash: the resumable-upload state file name kept the `/` separators and pointed into sub-directories that do not exist
 
 ### 2.2.5
 
-* 需要 `certifi >= 2026.10.19`，这会删除受损的 emSign/eMudhra 根 CA ([GHSA-6q48-6c7w-9gw2](https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2))。 `kaggle` 仅通过 `requests` 提取证书，没有设置最低限度，因此现有安装可以保留接受伪造的 kaggle.com 证书的证书，并将用户的 API 令牌泄露给中间人
-* 当 `<owner>/<kernel>/<version>` 中包含版本时，拒绝 `kaggle kernels delete` 中的内核版本号，而不是失败并显示 `ValueError`
-* 从 `kaggle competitions submit` 报告 404，并在 stderr 上提供特定于竞赛的提示，为代码提交命名笔记本和版本。该检查从未匹配 404，因此用户得到了通用的 `<owner>/<slug>` 提示* 提交文件上传失败时，从`kaggle competitions submit`非零退出。它打印“无法提交比赛”并退出 0，因此脚本将失败的提交视为成功
+* Require `certifi >= 2026.10.19`, which drops the compromised emSign/eMudhra root CAs ([GHSA-6q48-6c7w-9gw2](https://github.com/certifi/python-certifi/security/advisories/GHSA-6q48-6c7w-9gw2)). `kaggle` only pulled in certifi through `requests`, which sets no minimum, so an existing install could keep a certifi that would accept a forged kaggle.com certificate and leak the user's API token to a man-in-the-middle
+* 当 `<owner>/<kernel>/<version>` 中包含版本时，拒绝 `kaggle kernels delete` 中的内核版本号，而不是失败并显示 `ValueError`* 报告来自 `kaggle competitions submit` 的 404，并在 stderr 上提供特定于竞赛的提示，为代码提交命名笔记本和版本。该检查从未匹配 404，因此用户得到了通用的 `<owner>/<slug>` 提示
+* 提交文件上传失败时，从`kaggle competitions submit`非零退出。它打印“无法提交比赛”并退出 0，因此脚本将失败的提交视为成功
 * 在`kaggle quota`显示的`refreshAt`时间戳中包含UTC偏移量(`+00:00`)
 * 建议使用`pipx`或`uv`安装，并在安装文档中添加针对`externally-managed-environment`错误的故障排除指南
 * 通过与数据集和竞赛相同的下载路径将 `kaggle kernels output` 文件流式传输到磁盘，具有读取超时、大小检查以及在连接断开后恢复的功能。每个文件过去都会被整个读入内存，因此 512 MiB 的输出需要大约 1.2 GB 的 RAM，并且断开的连接会使命令失败并留下一个空文件
-* 尊重`<owner>/<kernel>/<version>`中的`kaggle kernels pull`、`output`、`status`、`files`和`logs`的版本，之前为`pull`返回403，并为其他版本执行最新版本
-* 在`--accelerator`帮助和内核文档中澄清`NvidiaTeslaT4`映射到GPU T4 x2和`TpuV5E8`映射到TPU v5e-8
-* 拒绝`kaggle datasets delete`中的数据集版本号，以防止在定位单个版本时无意中删除整个数据集* 显示`kaggle competitions submission <ref>`中提交失败的原因，该提交已在API响应中返回但未显示
-* 尊重`kaggle kernels pull`中的`-k/--kernel`，当省略位置内核参数时，它会被忽略，导致CLI回退到本地`kernel-metadata.json`并拉取不同的内核
-* 拒绝写入服务器提供的名称在请求的 `--path` 目录之外解析的 `kaggle kernels output` 文件
-* 在`kaggle kernels push`中添加`--no-run`，可以在不执行notebook的情况下保存新版本，相当于Web UI中的快速保存
-* 使用`kaggle datasets download -f`下载单个文件时，尊重`--unzip`，它从服务器包装大文件的zip存档中提取文件，并将`--unzip`添加到`kaggle competitions download`
+* 尊重`kaggle kernels pull`、`output`、`status`、`files`和`logs`的`<owner>/<kernel>/<version>`版本，之前为`pull`返回403，并为其他版本执行最新版本
+* 在`--accelerator`帮助和内核文档中澄清`NvidiaTeslaT4`映射到GPU T4 x2和`TpuV5E8`映射到TPU v5e-8* Reject dataset version numbers in `kaggle datasets delete` to prevent unintentionally deleting an entire dataset when targeting a single version
+* Show why a submission failed in `kaggle competitions submission <ref>`, which already comes back in the API response but was not displayed
+* Honor `-k/--kernel` in `kaggle kernels pull`, which was ignored when the positional kernel argument was omitted, causing the CLI to fall back to the local `kernel-metadata.json` and pull a different kernel
+* Refuse to write a `kaggle kernels output` file whose server-supplied name resolves outside the requested `--path` directory
+* Add `--no-run` to `kaggle kernels push` to save a new version without executing the notebook, the equivalent of Quick Save in the web UI
+* Honor `--unzip` when downloading a single file with `kaggle datasets download -f`, which extracts the file from the zip archive the server wraps large files in, and add `--unzip` to `kaggle competitions download`
 * 修复代码竞赛提交中缺少 `--kernel`、`--version` 或 `--file` 时，`kaggle competitions submit` 中的误导性验证错误消息
 * 使用`kaggle datasets download -f`或`kaggle competitions download -f`下载单个文件时保留请求的文件夹，而不是将其写入下载根目录
-* 当请求的 slug 已在使用时，在 `kaggle datasets create` 错误消息中报告 `slug` 而不是 `title`
-* 防止恢复 `Range` 下载时出现 HTTP 错误，覆盖现有的部分下载文件* 下载 `kaggle kernels output` 文件时检查 HTTP 状态，以便错误响应不会保存为输出文件
-* 添加 `kaggle competitions host-add <comp> -u <user>` 以向 Kaggle 用户授予比赛主持人访问权限
+* 当请求的 slug 已在使用时，在 `kaggle datasets create` 错误消息中报告 `slug` 而不是 `title`* Prevent HTTP errors during resumed `Range` downloads from overwriting existing partial download files
+* Check the HTTP status when downloading `kaggle kernels output` files so error responses are not saved as output files
+* Add `kaggle competitions host-add <comp> -u <user>` to grant host access on a competition to a Kaggle user
 * 建议针对 403/404/429/5xx API 错误采取下一步措施，将意外错误报告为错误而不是回溯（使用新的 `--debug` 标志），并在 `kaggle --help` 中列出常见示例
-* 防止`kaggle models instances versions download --untar`中的焦油提取防止路径遍历
-* 将可断点续传的上传状态存储在每个用户的私有目录（`0700`）中，并在使用前验证目录所有权和权限
-* 添加`kaggle benchmarks quota`以显示模型代理（AI推理）支出配额，并将`kagglesdk`提升至`>= 0.1.38`
-* 当存档已经本地缓存时，在`kaggle models instances versions download`中尊重`--untar`
-* 在`kaggle kernels output`中使用UTF-8写入内核日志文件以避免Windows上的`UnicodeEncodeError`
-* 更新模型实例时，从更新掩码中排除省略的 `overview` 和 `usage` 字段
-* 单次提交添加`kaggle competitions submission-download <id>`下载已提交文件（需要`kagglesdk >= 0.1.36`）
-* 在比赛设置命令中添加`deadline`（比赛截止日期）并将`kagglesdk`更改为`>= 0.1.36`* 当 `kaggle kernels push` 请求已停用的加速器（`NvidiaTeslaP100`、`TpuV38`、`Tpu1VmV38`、`TpuV232` 或 `TpuV2256`）时发出警告，因为服务器会在替代加速器上运行会话。从文档中删除已停用的形状
+* Guard tar extraction in `kaggle models instances versions download --untar` against path traversal
+* Store resumable upload state in a private per-user directory (`0700`) and verify directory ownership and permissions before use
+* Add `kaggle benchmarks quota` to show Model Proxy (AI inference) spend quota, and bump `kagglesdk` to `>= 0.1.38`
+* Honor `--untar` in `kaggle models instances versions download` when the archive is already cached locally
+* Write kernel log files using UTF-8 in `kaggle kernels output` to avoid `UnicodeEncodeError` on Windows
+* Exclude omitted `overview` and `usage` fields from the update mask when updating a model instance
+* Add `kaggle competitions submission-download <id>` to download the submitted file for a single submission (requires `kagglesdk >= 0.1.36`)
+* Add `deadline` (Competition Deadline) to the competition settings command and bump `kagglesdk` to `>= 0.1.36`* 当 `kaggle kernels push` 请求已停用的加速器（`NvidiaTeslaP100`、`TpuV38`、`Tpu1VmV38`、`TpuV232` 或 `TpuV2256`）时发出警告，因为服务器会在替代加速器上运行会话。从文档中删除已停用的形状
 * 当文件上传失败时，中止数据集、模型版本和竞赛数据上传，而不是跳过失败的文件并创建部分上传
-* 使用 GitHub 警报并修复基准文档中的 `LLMS_AVAILABLE` 令牌引用
-* 跨竞赛、数据集、笔记本、模型、用户和讨论添加统一的`kaggle search`命令
-* 解析`kaggle auth print-access-token --expiration`中的持续时间后缀（`s`、`m`、`h`、`d`、`w`），而不是引发`TypeError`
-* `kaggle competitions submit`添加`--wait`/`--poll-interval`等待评分，添加`kaggle competitions submission <ref>`查询单次提交状态及评分
+* Use GitHub alerts and fix the `LLMS_AVAILABLE` token reference in the benchmarks documentation
+* Add unified `kaggle search` command across competitions, datasets, notebooks, models, users, and discussions
+* Parse duration suffixes (`s`, `m`, `h`, `d`, `w`) in `kaggle auth print-access-token --expiration` instead of raising a `TypeError`
+* Add `--wait`/`--poll-interval` to `kaggle competitions submit` to wait for scoring, and add `kaggle competitions submission <ref>` to look up a single submission's status and score
 * 对于服务器返回的没有通过/失败或数字分数的任务结果，在 `kaggle benchmarks leaderboard` 中显示 `N/A` 而不是 `Fail`，该结果被报告为失败任务
 
 ### 2.2.4
 
-* 修复（基准）：支持基准命令中的所有者/任务分隔符（#1146）
+* fix(benchmarks): support owner/task separator in benchmark commands (#1146)
 * 壮举/竞赛提交限制 (#1144)
-* 添加竞赛解决方案创建/状态命令 (#1141)
-*修复（cli）：防止恢复下载时陈旧的文件损坏（＃1142）* 修复（cli）：修复数据集元数据更新中的协作者角色处理（#1138）
+* add competitions solution create/status commands (#1141)
+* fix(cli): prevent stale file corruption when resuming downloads (#1142)* 修复（cli）：修复数据集元数据更新中的协作者角色处理（#1138）
 * 重构分页以使用协议 (#1137)
 * 修复(cli): 重试 with_retry 中的瞬时连接错误 (#1132)
 * 添加 Kaggle Secrets 文档 (#1131)
@@ -84,7 +86,7 @@
 * 将排行榜子命令添加到 Kaggle 基准测试中 (#1112)
 * feat(cli): 添加竞赛设置更新命令 (#1104)
 * feat(cli): 添加比赛主机列表命令 (#1107)
-* feat(cli)：添加竞赛设置获取命令(#1103)
+* feat(cli): 添加竞赛设置获取命令 (#1103)
 * feat(cli): 支持 --page-token 和 --page-size，保留 --page (#1098)
 * feat(cli)：在比赛列表输出中公开 userRank (#1094)
 * 修复(cli): 在 kernels_push 中使用 UTF-8 读取内核元数据和源文件 (#1093)* 修复使用无效凭据运行 kaggle 命令时崩溃的问题 (#1092)
@@ -280,7 +282,7 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 版本控制中出现错误。我们从 1.6.17 转到 1.7.3。
 
 * 添加了提交代码竞赛的功能。一些必需的参数已变为可选的。
-* 在`kaggle kernels push`中添加了`--timeout`选项，以将运行时间限制为指定的秒数。
+* 在`kaggle kernels push`中添加了`--timeout`选项，以将运行时间限制为指定秒数。
 * 删除了招摇。使用`kaggle/api/kaggle_api.py`的项目可能会受到影响。该文件已被弃用，并将被
   已删除。它的大部分功能仍然有效，但那些涉及上传文件的功能不再工作。
   命令行工具使用更高级别的抽象来进行上传，客户端代码需要
@@ -320,7 +322,7 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 
 ### 13.6.1
 
-* 将 --page-size 和 --page-token CLI 选项添加到显示文件列表的所有命令中。
+* 将 --page-size 和 --page-token CLI 选项添加到显示文件列表的所有命令。
 
 ### 12.6.1
 
@@ -402,7 +404,7 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 发布日期：2023 年 7 月 7 日
 * 可断点续传
 * 重试一些失败的请求
-* 标记`-y`删除模型/实例/版本而不确认
+*标记`-y`删除模型/实例/版本而不确认
 
 #### 1.6.0a3
 发布日期：23 年 7 月 6 日
@@ -539,7 +541,7 @@ test.pypi.org。为了保持一致性，我们决定跳过几个版本号。
 * 允许为现有数据集生成元数据
 * 修复从标题与 slugs 不匹配的数据集下载的问题
 * 使用kernel slug作为内核输出的文件名
-* 上传和下载目录默认为当前工作目录
+* 上传下载目录默认为当前工作目录
 * 如果未指定，则在下载内核或数据集数据时使用默认用户名* 支持数据集的扩展数据类型
 * 不再需要 `-c`、`-d` 和 `-k` 参数
 * 数据集元数据中不需要`resources`字段
